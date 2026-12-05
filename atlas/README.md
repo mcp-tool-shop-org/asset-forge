@@ -1,14 +1,14 @@
 # asset-forge: how it works
 
-Mapped at 2026-11-11 from commit ca8d9cf by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit e357914 by Atlas 1.28.0.
 
 ## What this is
 
 7 parts, mostly Rust (32 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 2 doors; the busiest is CI, which reaches 4 parts.
 
-## What changed since 2026-10-01 (1077bc0)
+## What changed since 2026-11-11 (ca8d9cf)
 
-Nothing structural changed since 2026-10-01; 2 files changed content.
+Nothing structural changed since 2026-11-11; 3 files changed content.
 
 ## What comes in
 

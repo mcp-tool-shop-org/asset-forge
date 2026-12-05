@@ -42,21 +42,23 @@
   "changes": {
     "fileCounts": {
       "added": 0,
-      "changed": 2,
+      "assigned": 0,
+      "changed": 3,
       "moved": 0,
       "parts": 2,
-      "removed": 0
+      "removed": 0,
+      "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-10-01; 2 files changed content.",
+        "sentence": "Nothing structural changed since 2026-11-11; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1077bc0230450b89e41ea08751edc0e9f542a1c7",
-      "generatedAt": "2026-10-01T02:14:08.725Z"
+      "commit": "ca8d9cf8193ebdfe76d542a6294bb8a78ebbc063",
+      "generatedAt": "2026-11-11T22:07:53.592Z"
     },
     "unchanged": true
   },
@@ -65,7 +67,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "ca8d9cf8193ebdfe76d542a6294bb8a78ebbc063",
+  "commit": "e3579146a81b40a16b0641cf77fc129761a2af4d",
   "defaultBranch": "main",
   "derived": "7 parts, mostly Rust (32 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 2 doors; the busiest is CI, which reaches 4 parts.",
   "doors": [
@@ -195,9 +197,9 @@
       "to": "ship-schema"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-11-11T22:07:53.592Z",
+  "generatedAt": "2026-12-05T18:15:20.922Z",
   "limits": [
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
