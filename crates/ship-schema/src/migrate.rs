@@ -104,7 +104,7 @@ mod tests {
         // Simulate a v1 spec (serde defaults will fill new fields with defaults)
         let v1_json = serde_json::to_string(&crate::defaults::classic_runner()).unwrap();
         // Replace version to 1 to simulate loading old data
-        let v1_json = v1_json.replacen("\"version\":1", "\"version\":1", 1);
+        let v1_json = v1_json.replacen("\"version\":2", "\"version\":1", 1);
         let mut spec: SloopAssetSpec = serde_json::from_str(&v1_json).unwrap();
         spec.version = 1;
 

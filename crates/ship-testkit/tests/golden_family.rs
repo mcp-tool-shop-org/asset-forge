@@ -1,4 +1,4 @@
-use ship_hull::generate::{generate_ship, generate_hull};
+use ship_hull::generate::generate_ship;
 use ship_export::export_glb;
 use ship_schema::spec::SloopVariantArchetype;
 use ship_testkit::fixtures::{all_fixtures, reference_ship};
