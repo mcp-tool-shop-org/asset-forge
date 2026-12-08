@@ -1,0 +1,38 @@
+[package]
+name = "asset-forge-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1.0.157"
+ship-schema = { path = "../crates/ship-schema" }
+ship-hull = { path = "../crates/ship-hull" }
+ship-export = { path = "../crates/ship-export" }
+
+[[bin]]
+name = "spec_pipeline"
+path = "fuzz_targets/spec_pipeline.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "curve_eval"
+path = "fuzz_targets/curve_eval.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "glb_export"
+path = "fuzz_targets/glb_export.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

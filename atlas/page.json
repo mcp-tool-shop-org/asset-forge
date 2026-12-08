@@ -6,8 +6,9 @@
   ],
   "breaks": [
     {
-      "doors": 2,
+      "doors": 4,
       "importedBy": [
+        "fuzz",
         "ship-export",
         "ship-hull",
         "ship-testkit"
@@ -18,8 +19,9 @@
       "partLabel": "ship-schema"
     },
     {
-      "doors": 2,
+      "doors": 5,
       "importedBy": [
+        "fuzz",
         "ship-export",
         "ship-testkit"
       ],
@@ -29,57 +31,155 @@
       "partLabel": "ship-hull"
     },
     {
-      "doors": 2,
-      "importedBy": [],
+      "doors": 4,
+      "importedBy": [
+        "fuzz"
+      ],
       "importedByTests": [
         "ship-testkit"
       ],
       "kind": "part",
       "name": "ship-export",
       "partLabel": "ship-export"
+    },
+    {
+      "doors": 3,
+      "importedBy": [],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "fuzz",
+      "partLabel": "fuzz"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 8,
       "assigned": 0,
-      "changed": 3,
+      "changed": 8,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "fuzz now imports ship-export.",
+        "subjects": [
+          "fuzz",
+          "ship-export"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "fuzz now imports ship-hull.",
+        "subjects": [
+          "fuzz",
+          "ship-hull"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "fuzz now imports ship-schema.",
+        "subjects": [
+          "fuzz",
+          "ship-schema"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `fuzz/**`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also checks crates/ship-export/examples/export_all.rs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "crates/ship-export/examples/export_all.rs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 3 more changes to doors.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/ship-export/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/ship-export/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/ship-hull/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/ship-hull/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "crates/ship-schema/ is now also read by fuzz/Cargo.toml.",
+        "subjects": [
+          "crates/ship-schema/",
+          "fuzz/Cargo.toml"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 3 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "subjects": [
+          "fuzz"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 3 files changed content.",
+        "sentence": "8 files added and 8 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "ca8d9cf8193ebdfe76d542a6294bb8a78ebbc063",
-      "generatedAt": "2026-11-11T22:07:53.592Z"
+      "commit": "e3579146a81b40a16b0641cf77fc129761a2af4d",
+      "generatedAt": "2026-12-05T18:15:20.922Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "e3579146a81b40a16b0641cf77fc129761a2af4d",
+  "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240",
   "defaultBranch": "main",
-  "derived": "7 parts, mostly Rust (32 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 2 doors; the busiest is CI, which reaches 4 parts.",
+  "derived": "8 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
+        "crates/ship-export/examples/export_all.rs",
         "crates/ship-export/src/lib.rs",
         "crates/ship-hull/src/lib.rs",
         "crates/ship-schema/src/lib.rs",
         "crates/ship-testkit/src/lib.rs"
       ],
-      "checksCount": 4,
-      "checksMore": 1,
+      "checksCount": 5,
+      "checksMore": 2,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -89,7 +189,7 @@
         {
           "boundary": "ship-export",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "ship-hull",
@@ -104,7 +204,7 @@
         {
           "boundary": "ship-testkit",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -128,14 +228,123 @@
         "crates/ship-testkit/tests/"
       ],
       "runsCount": 18,
-      "runsMore": 15,
+      "runsMore": 16,
       "sends": [],
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 8 paths",
+        "on a push to main touching 9 paths",
         "or by hand"
       ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`23 19 * * 1`), Monday at 19:23 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#glb_export",
+      "kind": "command",
+      "landings": [],
+      "name": "glb_export",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ship-export",
+          "depth": 1,
+          "files": 4
+        },
+        {
+          "boundary": "ship-hull",
+          "depth": 1,
+          "files": 14
+        },
+        {
+          "boundary": "ship-schema",
+          "depth": 1,
+          "files": 7
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/glb_export.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#spec_pipeline",
+      "kind": "command",
+      "landings": [],
+      "name": "spec_pipeline",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ship-export",
+          "depth": 1,
+          "files": 4
+        },
+        {
+          "boundary": "ship-hull",
+          "depth": 1,
+          "files": 14
+        },
+        {
+          "boundary": "ship-schema",
+          "depth": 1,
+          "files": 7
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/spec_pipeline.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
     },
     {
       "checks": [],
@@ -175,12 +384,60 @@
       "stages": [],
       "triggers": [],
       "untracked": "output/, which is not tracked"
+    },
+    {
+      "builtFrom": "fuzz",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "fuzz/Cargo.toml",
+      "id": "fuzz/Cargo.toml#curve_eval",
+      "kind": "command",
+      "landings": [],
+      "name": "curve_eval",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "ship-hull",
+          "depth": 1,
+          "files": 1
+        }
+      ],
+      "runs": [
+        "fuzz/fuzz_targets/curve_eval.rs"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
     }
   ],
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
   "edges": [
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "ship-export"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "ship-hull"
+    },
+    {
+      "from": "fuzz",
+      "fromTests": false,
+      "to": "ship-schema"
+    },
     {
       "from": "ship-export",
       "fromTests": false,
@@ -199,7 +456,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:15:20.922Z",
+  "generatedAt": "2026-12-08T00:04:45.687Z",
   "limits": [
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -207,6 +464,7 @@
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
     ".github": ".github",
+    "fuzz": "fuzz",
     "root": "the repository root",
     "ship-export": "ship-export",
     "ship-hull": "ship-hull",
@@ -214,35 +472,41 @@
     "ship-testkit": "ship-testkit",
     "site": "the site"
   },
-  "parts": 7,
+  "parts": 8,
   "readers": [],
   "repo": "mcp-tool-shop-org/asset-forge",
   "sequences": [],
-  "startDoor": ".github/workflows/ci.yml",
+  "startDoor": "fuzz/Cargo.toml#glb_export",
   "startHere": [
-    ".github/workflows/ci.yml",
-    "crates/ship-testkit/tests/golden_family.rs",
+    "fuzz/fuzz_targets/glb_export.rs",
     "crates/ship-hull/src/generate.rs",
     "crates/ship-schema/src/validate.rs",
     "crates/ship-schema/src/defaults.rs",
     "crates/ship-schema/src/spec.rs"
   ],
-  "startReason": "This path starts at crates/ship-testkit/tests/golden_family.rs, the test CI runs that reaches the most parts, since CI runs only tests.",
+  "startReason": "This path follows glb_export (a command built from fuzz, which nothing ships) from its entry, since CI runs only tests and checks.",
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 18,
+  "testFiles": 19,
   "testedBy": {
-    "ship-export": 2,
-    "ship-hull": 13,
-    "ship-schema": 5,
+    "fuzz": 0,
+    "ship-export": 3,
+    "ship-hull": 14,
+    "ship-schema": 6,
     "ship-testkit": 1
   },
-  "testedCodeParts": 4,
+  "testedCodeParts": 5,
   "unnamedWrites": 0,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [],
+  "untested": [
+    {
+      "part": "fuzz",
+      "partLabel": "fuzz",
+      "testedBy": 0
+    }
+  ],
   "untestedNote": [],
   "written": 0
 }

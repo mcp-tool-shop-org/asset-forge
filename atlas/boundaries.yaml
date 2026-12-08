@@ -28,3 +28,7 @@ boundaries:
     globs:
       - site/**
     role: site
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: code

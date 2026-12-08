@@ -178,7 +178,7 @@ mod tests {
                 };
                 let enforcer = StyleEnforcer::new(&law);
                 let res = enforcer.section_resolution();
-                assert!(res >= 8 && res <= 20, "resolution {res} out of range for dd={dd} ec={ec}");
+                assert!((8..=20).contains(&res), "resolution {res} out of range for dd={dd} ec={ec}");
             }
         }
     }
