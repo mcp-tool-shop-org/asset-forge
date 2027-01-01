@@ -3,9 +3,10 @@ import { readFileSync, accessSync } from 'node:fs';
 import { config } from './src/site-config.ts';
 
 const html = readFileSync(new URL('./dist/index.html', import.meta.url), 'utf8');
-const text = markup => markup.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const text = value => value.replace(/\s+/g, ' ').trim();
 const headings = [...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gs)];
-assert.deepEqual(headings.map(match => text(match[1])), ['Procedural Ship Geometry']);
+assert.equal(headings.length, 1);
+assert.match(headings[0][1], /^\s*Procedural Ship\s*<span\b[^>]*>\s+Geometry\s*<\/span>\s*$/);
 
 const hero = html.match(/<h1\b.*?<\/section>/s)[0];
 assert.ok(config.hero.description?.trim());
