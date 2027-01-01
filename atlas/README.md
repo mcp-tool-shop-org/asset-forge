@@ -1,26 +1,15 @@
 # asset-forge: how it works
 
-Mapped at 2026-12-08 from commit 4ab68df by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 315e72d by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
+9 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
 
-## What changed since 2026-12-05 (e357914)
+## What changed since 2026-12-08 (4ab68df)
 
-- fuzz now imports ship-export.
-- fuzz now imports ship-hull.
-- fuzz now imports ship-schema.
-- CI's push trigger now also names `fuzz/**`.
-- CI now also checks crates/ship-export/examples/export_all.rs.
-- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. It runs no file this map can see.
-- And 3 more changes to doors.
-- crates/ship-export/ is now also read by fuzz/Cargo.toml.
-- crates/ship-hull/ is now also read by fuzz/Cargo.toml.
-- crates/ship-schema/ is now also read by fuzz/Cargo.toml.
-- And 3 more new writers and readers of places.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 8 files added and 8 changed content, across 5 parts.
+- .githooks is a new part, drawn from `.githooks/**`.
+- 2 files added and 27 changed content, across 7 parts.
 
 ## What comes in
 
@@ -82,7 +71,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, the repository root and site/. Nothing in this repository writes to them.
+People write .githooks/, .github/, the repository root and site/. Nothing in this repository writes to them.
 
 ## Where to start
 
