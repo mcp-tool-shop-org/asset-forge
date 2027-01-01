@@ -157,7 +157,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     }
   ],
@@ -166,13 +166,28 @@
     "files": [
       {
         "commits": 1,
+        "lines": 1,
+        "path": ".gitattributes"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": ".githooks/pre-commit"
+      },
+      {
+        "commits": 1,
         "lines": 25,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 10,
-        "lines": 67,
+        "commits": 11,
+        "lines": 72,
         "path": ".github/workflows/ci.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": ".github/workflows/handbook.yml"
       },
       {
         "commits": 1,
@@ -205,28 +220,28 @@
         "path": "README.md"
       },
       {
-        "commits": 8,
-        "lines": 216,
+        "commits": 9,
+        "lines": 239,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 34,
+        "commits": 3,
+        "lines": 38,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 8,
-        "lines": 807,
+        "commits": 9,
+        "lines": 913,
         "path": "atlas/page.json"
       },
       {
-        "commits": 8,
-        "lines": 864,
+        "commits": 9,
+        "lines": 1093,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 8,
-        "lines": 3478,
+        "commits": 9,
+        "lines": 3693,
         "path": "atlas/structure.json"
       },
       {
@@ -380,6 +395,11 @@
         "path": "site/astro.config.mjs"
       },
       {
+        "commits": 1,
+        "lines": 48,
+        "path": "site/check-contrast.mjs"
+      },
+      {
         "commits": 4,
         "lines": 8477,
         "path": "site/package-lock.json"
@@ -388,6 +408,11 @@
         "commits": 2,
         "lines": 9,
         "path": "site/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "site/src/styles/starlight-custom.css"
       }
     ]
   },
@@ -395,9 +420,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-01T03:04:26.394Z",
+  "generatedAt": "2027-01-01T08:27:11.675Z",
   "generatedFrom": {
-    "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223"
+    "commit": "5fa5c623ae2dcd4d1603241645de463f2767394e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -480,7 +505,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 17.75,
+    "appliedChangesetLimit": 18.5,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -489,16 +514,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-31T22:04:24-05:00",
-    "inScopeFiles": 71,
+    "headDate": "2026-12-31T22:21:53-05:00",
+    "inScopeFiles": 74,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 11,
+    "qualifyingCommits": 12,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T03:04:24.000Z",
+    "since": "2026-07-05T03:21:53.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
