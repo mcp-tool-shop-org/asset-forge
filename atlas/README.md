@@ -1,24 +1,26 @@
 # asset-forge: how it works
 
-Mapped at 2027-01-01 from commit 315e72d by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 5fa5c62 by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
+9 parts, mostly Rust (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
 
-## What changed since 2026-12-08 (4ab68df)
+## What changed since 2027-01-01 (315e72d)
 
-- .githooks is a new part, drawn from `.githooks/**`.
-- 2 files added and 27 changed content, across 7 parts.
+- Handbook (.github/workflows/handbook.yml) is a new door. It starts on a pull request touching 2 paths; on a push to main touching 2 paths. It runs site/astro.config.mjs, site/check-contrast.mjs, site/check-landing.mjs and 1 more.
+- site/ is now read by site/check-landing.mjs.
+- 3 files added and 4 changed content, across 3 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs crates/ship-export/src/gltf.rs, crates/ship-hull/src/caps.rs, crates/ship-hull/src/curves.rs and 16 more; checks crates/ship-export/examples/export_all.rs, crates/ship-export/src/lib.rs, crates/ship-hull/src/lib.rs and 2 more.
-2. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. Runs no file this map can see.
-3. **glb_export** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/glb_export.rs.
-4. **spec_pipeline** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/spec_pipeline.rs.
-5. **export_all** (a command people run with `cargo run --example export_all`). Runs crates/ship-export/examples/export_all.rs.
-6. **curve_eval** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/curve_eval.rs.
+2. **Handbook.** On a pull request touching 2 paths; on a push to main touching 2 paths. Runs site/check-contrast.mjs, site/check-landing.mjs, site/astro.config.mjs and 2 more.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. Runs no file this map can see.
+4. **glb_export** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/glb_export.rs.
+5. **spec_pipeline** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/spec_pipeline.rs.
+6. **export_all** (a command people run with `cargo run --example export_all`). Runs crates/ship-export/examples/export_all.rs.
+7. **curve_eval** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/curve_eval.rs.
 
 ## What happens through CI
 
@@ -29,6 +31,8 @@ Mapped at 2027-01-01 from commit 315e72d by Atlas 1.28.0.
 CI writes nothing this map can see.
 
 ## The other doors
+
+**Handbook** runs site/check-contrast.mjs, site/check-landing.mjs, site/astro.config.mjs and 2 more.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
@@ -81,7 +85,9 @@ Read those in order to follow one run of glb_export end to end. This path follow
 
 ## What this map cannot see
 
+- 1 read uses a path built at run time and is not named here.
 - 1 write goes to places this repository does not track, so it is not listed as generated.
+- 1 command is built at run time and not followed.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

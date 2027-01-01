@@ -54,31 +54,43 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 3,
       "assigned": 0,
-      "changed": 27,
+      "changed": 4,
       "moved": 0,
-      "parts": 7,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "part",
-        "sentence": ".githooks is a new part, drawn from `.githooks/**`.",
+        "kind": "door",
+        "sentence": "Handbook (.github/workflows/handbook.yml) is a new door. It starts on a pull request touching 2 paths; on a push to main touching 2 paths. It runs site/astro.config.mjs, site/check-contrast.mjs, site/check-landing.mjs and 1 more.",
         "subjects": [
-          ".githooks"
+          ".github/workflows/handbook.yml",
+          "site/astro.config.mjs",
+          "site/check-contrast.mjs",
+          "site/check-landing.mjs",
+          "site/src/"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "site/ is now read by site/check-landing.mjs.",
+        "subjects": [
+          "site/",
+          "site/check-landing.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 27 changed content, across 7 parts.",
+        "sentence": "3 files added and 4 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240",
-      "generatedAt": "2026-12-08T00:04:45.687Z"
+      "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223",
+      "generatedAt": "2027-01-01T03:04:26.394Z"
     },
     "unchanged": false
   },
@@ -87,9 +99,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223",
+  "commit": "5fa5c623ae2dcd4d1603241645de463f2767394e",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
+  "derived": "9 parts, mostly Rust (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -156,6 +168,37 @@
         "on a pull request to main",
         "on a push to main touching 9 paths",
         "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/handbook.yml",
+      "id": ".github/workflows/handbook.yml",
+      "landings": [],
+      "name": "Handbook",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "site",
+          "depth": 0,
+          "files": 7
+        }
+      ],
+      "runs": [
+        "site/check-contrast.mjs",
+        "site/check-landing.mjs",
+        "site/astro.config.mjs",
+        "site/src/"
+      ],
+      "runsCount": 4,
+      "runsMore": 2,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request touching 2 paths",
+        "on a push to main touching 2 paths"
       ]
     },
     {
@@ -377,9 +420,11 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-01T03:04:26.394Z",
+  "generatedAt": "2027-01-01T08:27:11.675Z",
   "limits": [
+    "1 read uses a path built at run time and is not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
+    "1 command is built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
