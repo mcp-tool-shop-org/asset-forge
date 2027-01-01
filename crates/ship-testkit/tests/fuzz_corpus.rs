@@ -34,7 +34,11 @@ impl XorShift64 {
 fn assert_valid_glb(glb: &[u8]) {
     assert!(glb.len() >= 28, "GLB too short: {}", glb.len());
     assert_eq!(&glb[0..4], b"glTF", "GLB magic mismatch");
-    assert_eq!(u32::from_le_bytes(glb[4..8].try_into().unwrap()), 2, "GLB version mismatch");
+    assert_eq!(
+        u32::from_le_bytes(glb[4..8].try_into().unwrap()),
+        2,
+        "GLB version mismatch"
+    );
     let total_len = u32::from_le_bytes(glb[8..12].try_into().unwrap()) as usize;
     assert_eq!(total_len, glb.len(), "GLB total length header mismatch");
     assert_eq!(glb.len() % 4, 0, "GLB not 4-byte aligned");
@@ -48,8 +52,16 @@ fn assert_valid_glb(glb: &[u8]) {
 
     let bin_hdr = 20 + json_len;
     let bin_len = u32::from_le_bytes(glb[bin_hdr..bin_hdr + 4].try_into().unwrap()) as usize;
-    assert_eq!(&glb[bin_hdr + 4..bin_hdr + 8], b"BIN\0", "missing BIN chunk");
-    assert_eq!(bin_hdr + 8 + bin_len, total_len, "BIN chunk length mismatch");
+    assert_eq!(
+        &glb[bin_hdr + 4..bin_hdr + 8],
+        b"BIN\0",
+        "missing BIN chunk"
+    );
+    assert_eq!(
+        bin_hdr + 8 + bin_len,
+        total_len,
+        "BIN chunk length mismatch"
+    );
 }
 
 #[test]
@@ -110,7 +122,10 @@ fn corpus_curve_eval_handles_adversarial_inputs() {
     .is_err());
     assert!(LongitudinalCurve::new(
         vec![
-            ControlPoint { u: 0.0, value: f64::INFINITY },
+            ControlPoint {
+                u: 0.0,
+                value: f64::INFINITY
+            },
             ControlPoint { u: 1.0, value: 1.0 },
         ],
         EndpointConfig::default(),
@@ -121,18 +136,40 @@ fn corpus_curve_eval_handles_adversarial_inputs() {
     let edge_curves = vec![
         vec![
             ControlPoint { u: 0.0, value: 0.0 },
-            ControlPoint { u: 1e-13, value: 1.0 },
-            ControlPoint { u: 1.0, value: -1e6 },
+            ControlPoint {
+                u: 1e-13,
+                value: 1.0,
+            },
+            ControlPoint {
+                u: 1.0,
+                value: -1e6,
+            },
         ],
         vec![
-            ControlPoint { u: -100.0, value: 1e12 },
+            ControlPoint {
+                u: -100.0,
+                value: 1e12,
+            },
             ControlPoint { u: 0.0, value: 0.0 },
-            ControlPoint { u: 100.0, value: -1e12 },
+            ControlPoint {
+                u: 100.0,
+                value: -1e12,
+            },
         ],
     ];
     for pts in edge_curves {
         let curve = LongitudinalCurve::new(pts, EndpointConfig::default()).unwrap();
-        for q in [-1e9, -1.0, 0.0, 0.5e-13, 0.5, 1.0, 1e9, f64::NAN, f64::INFINITY] {
+        for q in [
+            -1e9,
+            -1.0,
+            0.0,
+            0.5e-13,
+            0.5,
+            1.0,
+            1e9,
+            f64::NAN,
+            f64::INFINITY,
+        ] {
             let _ = curve.eval(q);
         }
     }
@@ -152,7 +189,10 @@ fn corpus_curve_eval_handles_adversarial_inputs() {
         for step in 0..=10 {
             let q = u * (step as f64 / 10.0);
             let v = curve.eval(q);
-            assert!(v.is_finite(), "finite curve produced non-finite value at q={q}");
+            assert!(
+                v.is_finite(),
+                "finite curve produced non-finite value at q={q}"
+            );
         }
     }
 }
@@ -237,7 +277,10 @@ fn corpus_mutated_specs_generate_and_export_valid_glb() {
 
         let migrated = migrate_to_current(spec);
         let errors = validate_spec(&migrated);
-        assert!(errors.is_empty(), "case {case} unexpectedly invalid: {errors:?}");
+        assert!(
+            errors.is_empty(),
+            "case {case} unexpectedly invalid: {errors:?}"
+        );
 
         let ship = generate_ship(&migrated)
             .unwrap_or_else(|e| panic!("case {case} generation failed: {e}"));

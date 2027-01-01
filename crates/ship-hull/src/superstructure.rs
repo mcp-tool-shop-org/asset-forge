@@ -38,9 +38,12 @@ pub fn generate_cabin(
     // Generate a box: 6 faces, 24 vertices (unique normals per face)
     generate_box(
         &mut mesh,
-        x_start, x_end,
-        -half_width, half_width,
-        z_base, z_top,
+        x_start,
+        x_end,
+        -half_width,
+        half_width,
+        z_base,
+        z_top,
     );
 
     mesh
@@ -60,7 +63,7 @@ pub fn generate_hatches(
     }
 
     let hatch_height = 0.08; // low profile
-    let hatch_length = 0.4;  // compact
+    let hatch_length = 0.4; // compact
     let hatch_width_ratio = 0.25;
 
     // Place hatches in the mid-fore band
@@ -69,7 +72,9 @@ pub fn generate_hatches(
 
     for i in 0..deck.hatch_count {
         let u = band_start_u + (i as f64) * spacing_u;
-        if u > 0.80 { break; } // don't place in bow band
+        if u > 0.80 {
+            break;
+        } // don't place in bow band
 
         let x_center = PlacementBands::u_to_x(u, overall_length);
         let z_base = PlacementBands::deck_z_at_u(u, stations);
@@ -78,9 +83,12 @@ pub fn generate_hatches(
 
         generate_box(
             &mut mesh,
-            x_center - hatch_length / 2.0, x_center + hatch_length / 2.0,
-            -half_width, half_width,
-            z_base, z_base + hatch_height,
+            x_center - hatch_length / 2.0,
+            x_center + hatch_length / 2.0,
+            -half_width,
+            half_width,
+            z_base,
+            z_base + hatch_height,
         );
     }
 
@@ -108,9 +116,12 @@ pub fn generate_helm(
 
         generate_box(
             &mut mesh,
-            x - tiller_length, x,
-            -tiller_thickness, tiller_thickness,
-            z_base + 0.3, z_base + 0.3 + tiller_thickness,
+            x - tiller_length,
+            x,
+            -tiller_thickness,
+            tiller_thickness,
+            z_base + 0.3,
+            z_base + 0.3 + tiller_thickness,
         );
     } else if deck.wheel {
         // Wheel: simplified as a post + disc approximation (octagonal prism)
@@ -120,9 +131,12 @@ pub fn generate_helm(
         // Post
         generate_box(
             &mut mesh,
-            x - post_thickness, x + post_thickness,
-            -post_thickness, post_thickness,
-            z_base, z_base + post_height,
+            x - post_thickness,
+            x + post_thickness,
+            -post_thickness,
+            post_thickness,
+            z_base,
+            z_base + post_height,
         );
 
         // Wheel disc (simplified as wider flat box)
@@ -131,9 +145,12 @@ pub fn generate_helm(
         let wheel_center_z = z_base + post_height * 0.75;
         generate_box(
             &mut mesh,
-            x - wheel_depth, x + wheel_depth,
-            -wheel_radius, wheel_radius,
-            wheel_center_z - wheel_radius, wheel_center_z + wheel_radius,
+            x - wheel_depth,
+            x + wheel_depth,
+            -wheel_radius,
+            wheel_radius,
+            wheel_center_z - wheel_radius,
+            wheel_center_z + wheel_radius,
         );
     }
 
@@ -141,23 +158,36 @@ pub fn generate_helm(
 }
 
 /// Generate an axis-aligned box with proper normals.
-fn generate_box(
-    mesh: &mut MeshData,
-    x0: f64, x1: f64,
-    y0: f64, y1: f64,
-    z0: f64, z1: f64,
-) {
+fn generate_box(mesh: &mut MeshData, x0: f64, x1: f64, y0: f64, y1: f64, z0: f64, z1: f64) {
     let _base = mesh.positions.len() as u32;
 
     // 6 faces, 4 vertices each = 24 vertices
     // Front (+X)
     let normals_and_verts: &[([f64; 3], [[f64; 3]; 4])] = &[
-        ([1.0, 0.0, 0.0], [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]]),
-        ([-1.0, 0.0, 0.0], [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]]),
-        ([0.0, 1.0, 0.0], [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]]),
-        ([0.0, -1.0, 0.0], [[x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y0, z0]]),
-        ([0.0, 0.0, 1.0], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]),
-        ([0.0, 0.0, -1.0], [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]]),
+        (
+            [1.0, 0.0, 0.0],
+            [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]],
+        ),
+        (
+            [-1.0, 0.0, 0.0],
+            [[x0, y1, z0], [x0, y0, z0], [x0, y0, z1], [x0, y1, z1]],
+        ),
+        (
+            [0.0, 1.0, 0.0],
+            [[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]],
+        ),
+        (
+            [0.0, -1.0, 0.0],
+            [[x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y0, z0]],
+        ),
+        (
+            [0.0, 0.0, 1.0],
+            [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]],
+        ),
+        (
+            [0.0, 0.0, -1.0],
+            [[x0, y1, z0], [x1, y1, z0], [x1, y0, z0], [x0, y0, z0]],
+        ),
     ];
 
     for (normal, verts) in normals_and_verts {
@@ -196,8 +226,16 @@ mod tests {
     fn cabin_has_geometry_when_enabled() {
         let (stations, spec) = make_stations();
         let mesh = generate_cabin(&spec.deck, &stations, spec.dimensions.overall_length);
-        assert!(mesh.vertex_count() == 24, "box should have 24 verts: {}", mesh.vertex_count());
-        assert!(mesh.triangle_count() == 12, "box should have 12 tris: {}", mesh.triangle_count());
+        assert!(
+            mesh.vertex_count() == 24,
+            "box should have 24 verts: {}",
+            mesh.vertex_count()
+        );
+        assert!(
+            mesh.triangle_count() == 12,
+            "box should have 12 tris: {}",
+            mesh.triangle_count()
+        );
     }
 
     #[test]
@@ -215,8 +253,12 @@ mod tests {
         if let Some((min, max)) = mesh.bounding_box() {
             let cabin_width = max[1] - min[1];
             let mid_deck_width = PlacementBands::deck_width_at_u(0.28, &stations);
-            assert!(cabin_width < mid_deck_width,
-                "cabin width {} should be less than deck width {}", cabin_width, mid_deck_width);
+            assert!(
+                cabin_width < mid_deck_width,
+                "cabin width {} should be less than deck width {}",
+                cabin_width,
+                mid_deck_width
+            );
         }
     }
 
@@ -238,7 +280,12 @@ mod tests {
     #[test]
     fn helm_tiller_has_geometry() {
         let (stations, spec) = make_stations();
-        let mesh = generate_helm(&spec.deck, &stations, spec.dimensions.overall_length, spec.hull.quarterdeck_height);
+        let mesh = generate_helm(
+            &spec.deck,
+            &stations,
+            spec.dimensions.overall_length,
+            spec.hull.quarterdeck_height,
+        );
         assert!(mesh.vertex_count() > 0, "tiller should have geometry");
     }
 
@@ -247,8 +294,16 @@ mod tests {
         let (stations, mut spec) = make_stations();
         spec.deck.tiller = false;
         spec.deck.wheel = true;
-        let mesh = generate_helm(&spec.deck, &stations, spec.dimensions.overall_length, spec.hull.quarterdeck_height);
-        assert!(mesh.vertex_count() > 24, "wheel should have more geometry than a single box");
+        let mesh = generate_helm(
+            &spec.deck,
+            &stations,
+            spec.dimensions.overall_length,
+            spec.hull.quarterdeck_height,
+        );
+        assert!(
+            mesh.vertex_count() > 24,
+            "wheel should have more geometry than a single box"
+        );
     }
 
     #[test]
@@ -263,9 +318,18 @@ mod tests {
             assert!(!cabin.has_invalid_positions(), "{:?} cabin invalid", arch);
 
             let hatches = generate_hatches(&spec.deck, &stations, spec.dimensions.overall_length);
-            assert!(!hatches.has_invalid_positions(), "{:?} hatches invalid", arch);
+            assert!(
+                !hatches.has_invalid_positions(),
+                "{:?} hatches invalid",
+                arch
+            );
 
-            let helm = generate_helm(&spec.deck, &stations, spec.dimensions.overall_length, spec.hull.quarterdeck_height);
+            let helm = generate_helm(
+                &spec.deck,
+                &stations,
+                spec.dimensions.overall_length,
+                spec.hull.quarterdeck_height,
+            );
             assert!(!helm.has_invalid_positions(), "{:?} helm invalid", arch);
         }
     }
@@ -275,10 +339,17 @@ mod tests {
         let (stations, spec) = make_stations();
         let cabin = generate_cabin(&spec.deck, &stations, spec.dimensions.overall_length);
         if let Some((_, max)) = cabin.bounding_box() {
-            let mast_x = PlacementBands::u_to_x(0.5 + spec.deck.mast_offset * 0.5, spec.dimensions.overall_length);
+            let mast_x = PlacementBands::u_to_x(
+                0.5 + spec.deck.mast_offset * 0.5,
+                spec.dimensions.overall_length,
+            );
             // Cabin max x should be behind mast position
-            assert!(max[0] < mast_x + 0.5,
-                "cabin max_x ({}) should be behind mast_x ({})", max[0], mast_x);
+            assert!(
+                max[0] < mast_x + 0.5,
+                "cabin max_x ({}) should be behind mast_x ({})",
+                max[0],
+                mast_x
+            );
         }
     }
 }

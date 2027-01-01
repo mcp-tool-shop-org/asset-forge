@@ -23,11 +23,7 @@ pub fn stern_cap(
 /// Generate a triangle fan cap.
 /// For bow: center point is at station x, y=0, z=midpoint. Triangles fan inward.
 /// For stern: same logic but winding is reversed.
-fn fan_cap(
-    station: &StationLandmarks,
-    section: &SectionProfile,
-    is_bow: bool,
-) -> MeshData {
+fn fan_cap(station: &StationLandmarks, section: &SectionProfile, is_bow: bool) -> MeshData {
     use crate::mesh::MeshGroup;
 
     let mut mesh = MeshData::new(MeshGroup::Hull);
@@ -83,7 +79,11 @@ fn fan_cap(
     }
 
     // Compute simple normals (face direction)
-    let normal = if is_bow { [1.0, 0.0, 0.0] } else { [-1.0, 0.0, 0.0] };
+    let normal = if is_bow {
+        [1.0, 0.0, 0.0]
+    } else {
+        [-1.0, 0.0, 0.0]
+    };
     mesh.normals = vec![normal; mesh.positions.len()];
 
     mesh
@@ -108,7 +108,10 @@ mod tests {
             spec.hull.fullness,
             spec.style.edge_chunkiness,
         );
-        let sections: Vec<_> = stations.iter().map(|s| sample_section(s, &config)).collect();
+        let sections: Vec<_> = stations
+            .iter()
+            .map(|s| sample_section(s, &config))
+            .collect();
         (stations, sections)
     }
 

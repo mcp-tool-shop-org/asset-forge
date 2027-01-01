@@ -245,12 +245,24 @@ pub struct DeckSpec {
     pub quarterdeck_length: f64,
 }
 
-fn default_cabin_width_ratio() -> f64 { 0.55 }
-fn default_cabin_height() -> f64 { 0.9 }
-fn default_cabin_offset() -> f64 { -0.12 }
-fn default_hatch_spacing() -> f64 { 1.2 }
-fn default_rail_thickness() -> f64 { 0.04 }
-fn default_quarterdeck_length() -> f64 { 2.0 }
+fn default_cabin_width_ratio() -> f64 {
+    0.55
+}
+fn default_cabin_height() -> f64 {
+    0.9
+}
+fn default_cabin_offset() -> f64 {
+    -0.12
+}
+fn default_hatch_spacing() -> f64 {
+    1.2
+}
+fn default_rail_thickness() -> f64 {
+    0.04
+}
+fn default_quarterdeck_length() -> f64 {
+    2.0
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -282,10 +294,18 @@ pub struct RigSpec {
     pub yard_count: u8,
 }
 
-fn default_mast_diameter() -> f64 { 0.15 }
-fn default_boom_height() -> f64 { 1.0 }
-fn default_gaff_angle() -> f64 { 0.52 }  // ~30 degrees
-fn default_bowsprit_angle() -> f64 { 0.17 }  // ~10 degrees
+fn default_mast_diameter() -> f64 {
+    0.15
+}
+fn default_boom_height() -> f64 {
+    1.0
+}
+fn default_gaff_angle() -> f64 {
+    0.52
+} // ~30 degrees
+fn default_bowsprit_angle() -> f64 {
+    0.17
+} // ~10 degrees
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

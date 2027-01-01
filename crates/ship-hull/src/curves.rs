@@ -46,7 +46,10 @@ pub struct LongitudinalCurve {
 impl LongitudinalCurve {
     /// Create a new curve from control points.
     /// Points must be sorted by u and have at least 2 entries.
-    pub fn new(points: Vec<ControlPoint>, endpoint_config: EndpointConfig) -> Result<Self, CurveError> {
+    pub fn new(
+        points: Vec<ControlPoint>,
+        endpoint_config: EndpointConfig,
+    ) -> Result<Self, CurveError> {
         if points.len() < 2 {
             return Err(CurveError::TooFewPoints(points.len()));
         }
@@ -59,7 +62,10 @@ impl LongitudinalCurve {
                 return Err(CurveError::NotSorted(i));
             }
         }
-        Ok(Self { points, endpoint_config })
+        Ok(Self {
+            points,
+            endpoint_config,
+        })
     }
 
     /// Evaluate the curve at parameter u.
@@ -151,8 +157,12 @@ impl LongitudinalCurve {
 /// Centripetal Catmull-Rom tangent at the middle point of three consecutive points.
 fn catmull_rom_tangent(p0: &ControlPoint, p1: &ControlPoint, p2: &ControlPoint) -> f64 {
     // Centripetal parameterization: use sqrt of chord length
-    let d01 = ((p1.u - p0.u).powi(2) + (p1.value - p0.value).powi(2)).sqrt().sqrt();
-    let d12 = ((p2.u - p1.u).powi(2) + (p2.value - p1.value).powi(2)).sqrt().sqrt();
+    let d01 = ((p1.u - p0.u).powi(2) + (p1.value - p0.value).powi(2))
+        .sqrt()
+        .sqrt();
+    let d12 = ((p2.u - p1.u).powi(2) + (p2.value - p1.value).powi(2))
+        .sqrt()
+        .sqrt();
 
     if d01 < 1e-12 || d12 < 1e-12 {
         // Degenerate: fall back to finite difference
@@ -170,8 +180,7 @@ fn catmull_rom_tangent(p0: &ControlPoint, p1: &ControlPoint, p2: &ControlPoint) 
     }
 
     // The tangent in u-space
-    let t_u1 = (p1.u - p0.u) / d01 + (p2.u - p1.u) / d12
-        - (p2.u - p0.u) / (d01 + d12);
+    let t_u1 = (p1.u - p0.u) / d01 + (p2.u - p1.u) / d12 - (p2.u - p0.u) / (d01 + d12);
 
     if t_u1.abs() < 1e-12 {
         return (p2.value - p0.value) / (p2.u - p0.u);
@@ -216,7 +225,10 @@ mod tests {
     use super::*;
 
     fn make_points(pairs: &[(f64, f64)]) -> Vec<ControlPoint> {
-        pairs.iter().map(|&(u, v)| ControlPoint { u, value: v }).collect()
+        pairs
+            .iter()
+            .map(|&(u, v)| ControlPoint { u, value: v })
+            .collect()
     }
 
     #[test]
@@ -224,7 +236,8 @@ mod tests {
         let curve = LongitudinalCurve::new(
             make_points(&[(0.0, 0.0), (1.0, 1.0)]),
             EndpointConfig::default(),
-        ).unwrap();
+        )
+        .unwrap();
 
         // With only 2 points, should interpolate between them
         let v = curve.eval(0.5);
@@ -236,39 +249,41 @@ mod tests {
         let curve = LongitudinalCurve::new(
             make_points(&[(0.0, 2.0), (0.5, 3.0), (1.0, 1.0)]),
             EndpointConfig::default(),
-        ).unwrap();
+        )
+        .unwrap();
 
         assert_eq!(curve.eval(0.0), 2.0);
         assert_eq!(curve.eval(1.0), 1.0);
         assert_eq!(curve.eval(-0.5), 2.0); // clamp below
-        assert_eq!(curve.eval(1.5), 1.0);  // clamp above
+        assert_eq!(curve.eval(1.5), 1.0); // clamp above
     }
 
     #[test]
     fn smooth_through_control_points() {
-        let points = make_points(&[
-            (0.0, 0.0),
-            (0.25, 0.5),
-            (0.5, 1.0),
-            (0.75, 0.8),
-            (1.0, 0.0),
-        ]);
+        let points = make_points(&[(0.0, 0.0), (0.25, 0.5), (0.5, 1.0), (0.75, 0.8), (1.0, 0.0)]);
         let curve = LongitudinalCurve::new(points, EndpointConfig::default()).unwrap();
 
         // Should pass through control points
-        assert!((curve.eval(0.25) - 0.5).abs() < 1e-10, "should pass through p1");
-        assert!((curve.eval(0.5) - 1.0).abs() < 1e-10, "should pass through p2");
-        assert!((curve.eval(0.75) - 0.8).abs() < 1e-10, "should pass through p3");
+        assert!(
+            (curve.eval(0.25) - 0.5).abs() < 1e-10,
+            "should pass through p1"
+        );
+        assert!(
+            (curve.eval(0.5) - 1.0).abs() < 1e-10,
+            "should pass through p2"
+        );
+        assert!(
+            (curve.eval(0.75) - 0.8).abs() < 1e-10,
+            "should pass through p3"
+        );
     }
 
     #[test]
     fn stern_tangent_scale_affects_output() {
         let points = make_points(&[(0.0, 0.0), (0.5, 1.0), (1.0, 0.5)]);
 
-        let default_curve = LongitudinalCurve::new(
-            points.clone(),
-            EndpointConfig::default(),
-        ).unwrap();
+        let default_curve =
+            LongitudinalCurve::new(points.clone(), EndpointConfig::default()).unwrap();
 
         let scaled_curve = LongitudinalCurve::new(
             points,
@@ -276,13 +291,16 @@ mod tests {
                 stern_tangent_scale: 2.0,
                 ..EndpointConfig::default()
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         // Values near the stern should differ
         let v_default = default_curve.eval(0.1);
         let v_scaled = scaled_curve.eval(0.1);
-        assert!((v_default - v_scaled).abs() > 0.001,
-            "tangent scale should affect near-stern values: {v_default} vs {v_scaled}");
+        assert!(
+            (v_default - v_scaled).abs() > 0.001,
+            "tangent scale should affect near-stern values: {v_default} vs {v_scaled}"
+        );
     }
 
     #[test]
@@ -295,7 +313,8 @@ mod tests {
                 bow_slope_cap: 1000.0,
                 ..EndpointConfig::default()
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let capped = LongitudinalCurve::new(
             points,
@@ -303,7 +322,8 @@ mod tests {
                 bow_slope_cap: 1.0,
                 ..EndpointConfig::default()
             },
-        ).unwrap();
+        )
+        .unwrap();
 
         let v_uncapped = uncapped.eval(0.95);
         let v_capped = capped.eval(0.95);
@@ -313,10 +333,7 @@ mod tests {
 
     #[test]
     fn too_few_points_rejected() {
-        let result = LongitudinalCurve::new(
-            make_points(&[(0.0, 1.0)]),
-            EndpointConfig::default(),
-        );
+        let result = LongitudinalCurve::new(make_points(&[(0.0, 1.0)]), EndpointConfig::default());
         assert!(result.is_err());
     }
 
@@ -344,7 +361,8 @@ mod tests {
         let curve = LongitudinalCurve::new(
             make_points(&[(0.0, 0.0), (0.25, 0.3), (0.5, 0.6), (0.75, 0.8), (1.0, 1.0)]),
             EndpointConfig::default(),
-        ).unwrap();
+        )
+        .unwrap();
 
         let samples: Vec<f64> = (0..=100).map(|i| curve.eval(i as f64 / 100.0)).collect();
         let mut violations = 0;
@@ -353,8 +371,10 @@ mod tests {
                 violations += 1;
             }
         }
-        assert!(violations == 0,
-            "monotonic control points should produce monotonic output, got {violations} violations");
+        assert!(
+            violations == 0,
+            "monotonic control points should produce monotonic output, got {violations} violations"
+        );
     }
 
     #[test]
@@ -373,7 +393,8 @@ mod tests {
                 (1.00, 0.02),
             ]),
             EndpointConfig::default(),
-        ).unwrap();
+        )
+        .unwrap();
 
         // Peak should be near midship
         let peak_u = (0..=100)
@@ -385,8 +406,10 @@ mod tests {
             .unwrap()
             .0;
 
-        assert!(peak_u > 0.3 && peak_u < 0.7,
-            "beam peak should be near midship, got u={peak_u}");
+        assert!(
+            peak_u > 0.3 && peak_u < 0.7,
+            "beam peak should be near midship, got u={peak_u}"
+        );
 
         // Stern and bow should be narrow
         assert!(curve.eval(0.0) < 0.15, "stern should be narrow");

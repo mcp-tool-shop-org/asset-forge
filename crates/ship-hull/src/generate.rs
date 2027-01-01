@@ -3,8 +3,8 @@ use ship_schema::style::StyleEnforcer;
 
 use crate::caps::{bow_cap, stern_cap};
 use crate::deck::{extract_deck_rim, generate_deck_surface, DeckRimPoint};
-use crate::longitudinal::HullCurves;
 use crate::loft::loft_hull;
+use crate::longitudinal::HullCurves;
 use crate::mesh::MeshData;
 use crate::rail::{generate_quarterdeck, generate_rail};
 use crate::rig::{
@@ -46,7 +46,11 @@ pub fn generate_ship(spec: &SloopAssetSpec) -> Result<ShipResult, HullError> {
     let spec_errors = ship_schema::validate::validate_spec(spec);
     if !spec_errors.is_empty() {
         return Err(HullError::InvalidSpec(
-            spec_errors.iter().map(|e| e.to_string()).collect::<Vec<_>>().join("; ")
+            spec_errors
+                .iter()
+                .map(|e| e.to_string())
+                .collect::<Vec<_>>()
+                .join("; "),
         ));
     }
 
@@ -61,12 +65,17 @@ pub fn generate_ship(spec: &SloopAssetSpec) -> Result<ShipResult, HullError> {
         spec.hull.fullness,
         spec.style.edge_chunkiness,
     );
-    let sections: Vec<SectionProfile> = stations.iter()
+    let sections: Vec<SectionProfile> = stations
+        .iter()
         .map(|s| sample_section(s, &config))
         .collect();
 
     let hull_mesh = loft_hull(&stations, &sections);
-    let bow = bow_cap(stations.last().unwrap(), sections.last().unwrap(), hull_mesh.vertex_count());
+    let bow = bow_cap(
+        stations.last().unwrap(),
+        sections.last().unwrap(),
+        hull_mesh.vertex_count(),
+    );
     let stern = stern_cap(stations.first().unwrap(), sections.first().unwrap(), 0);
 
     // -- Deck --
@@ -74,14 +83,20 @@ pub fn generate_ship(spec: &SloopAssetSpec) -> Result<ShipResult, HullError> {
     let deck_surface = generate_deck_surface(&deck_rim, &spec.deck, &spec.dimensions, &enforcer);
     let rail = generate_rail(&deck_rim, &spec.deck);
     let quarterdeck = generate_quarterdeck(
-        &deck_rim, &spec.deck, spec.hull.quarterdeck_height, spec.dimensions.overall_length,
+        &deck_rim,
+        &spec.deck,
+        spec.hull.quarterdeck_height,
+        spec.dimensions.overall_length,
     );
 
     // -- Superstructure --
     let cabin = generate_cabin(&spec.deck, &stations, spec.dimensions.overall_length);
     let hatches = generate_hatches(&spec.deck, &stations, spec.dimensions.overall_length);
     let helm = generate_helm(
-        &spec.deck, &stations, spec.dimensions.overall_length, spec.hull.quarterdeck_height,
+        &spec.deck,
+        &stations,
+        spec.dimensions.overall_length,
+        spec.hull.quarterdeck_height,
     );
 
     // -- Rig --
@@ -91,7 +106,11 @@ pub fn generate_ship(spec: &SloopAssetSpec) -> Result<ShipResult, HullError> {
     let boom = generate_boom(&rig_anchors, &spec.rig);
     let gaff = generate_gaff(&rig_anchors, &spec.rig);
     let rigging = generate_rigging(
-        &rig_anchors, &spec.rig, &stations, &spec.dimensions, spec.deck.mast_offset,
+        &rig_anchors,
+        &spec.rig,
+        &stations,
+        &spec.dimensions,
+        spec.deck.mast_offset,
     );
 
     // -- Sails --
@@ -101,13 +120,25 @@ pub fn generate_ship(spec: &SloopAssetSpec) -> Result<ShipResult, HullError> {
 
     // Collect all meshes (skip empty ones)
     let all_meshes = vec![
-        hull_mesh, bow, stern,
-        deck_surface, rail, quarterdeck,
-        cabin, hatches, helm,
-        mast, bowsprit, boom, gaff, rigging,
-        mainsail, jib,
+        hull_mesh,
+        bow,
+        stern,
+        deck_surface,
+        rail,
+        quarterdeck,
+        cabin,
+        hatches,
+        helm,
+        mast,
+        bowsprit,
+        boom,
+        gaff,
+        rigging,
+        mainsail,
+        jib,
     ];
-    let meshes: Vec<MeshData> = all_meshes.into_iter()
+    let meshes: Vec<MeshData> = all_meshes
+        .into_iter()
         .filter(|m| m.vertex_count() > 0)
         .collect();
 
@@ -151,8 +182,16 @@ mod tests {
     fn generate_classic_runner_succeeds() {
         let spec = classic_runner();
         let result = generate_ship(&spec).unwrap();
-        assert!(result.meshes.len() >= 10, "should have many mesh groups: {}", result.meshes.len());
-        assert!(result.warnings.is_empty(), "should have no warnings: {:?}", result.warnings);
+        assert!(
+            result.meshes.len() >= 10,
+            "should have many mesh groups: {}",
+            result.meshes.len()
+        );
+        assert!(
+            result.warnings.is_empty(),
+            "should have no warnings: {:?}",
+            result.warnings
+        );
     }
 
     #[test]
@@ -163,8 +202,12 @@ mod tests {
             assert!(result.is_ok(), "{:?} failed: {:?}", arch, result.err());
 
             let result = result.unwrap();
-            assert!(result.warnings.is_empty(),
-                "{:?} has warnings: {:?}", arch, result.warnings);
+            assert!(
+                result.warnings.is_empty(),
+                "{:?} has warnings: {:?}",
+                arch,
+                result.warnings
+            );
         }
     }
 
@@ -181,9 +224,7 @@ mod tests {
         let spec = classic_runner();
         let result = generate_ship(&spec).unwrap();
 
-        let group_names: Vec<&str> = result.meshes.iter()
-            .map(|m| m.group.node_name())
-            .collect();
+        let group_names: Vec<&str> = result.meshes.iter().map(|m| m.group.node_name()).collect();
 
         assert!(group_names.contains(&"Hull"), "missing Hull");
         assert!(group_names.contains(&"Deck"), "missing Deck");
@@ -212,6 +253,9 @@ mod tests {
         let spec = classic_runner();
         let result = generate_ship(&spec).unwrap();
         assert!(result.rig_anchors.mast_top[2] > 5.0, "mast should be tall");
-        assert!(result.sail_anchors.jib_tack[0] > 3.0, "jib should be forward");
+        assert!(
+            result.sail_anchors.jib_tack[0] > 3.0,
+            "jib should be forward"
+        );
     }
 }

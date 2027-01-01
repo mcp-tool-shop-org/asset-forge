@@ -18,7 +18,8 @@ pub fn check_mesh_invariants(mesh: &MeshData) -> Vec<String> {
     if mesh.positions.len() != mesh.normals.len() {
         violations.push(format!(
             "position count ({}) != normal count ({})",
-            mesh.positions.len(), mesh.normals.len()
+            mesh.positions.len(),
+            mesh.normals.len()
         ));
     }
 
@@ -34,14 +35,17 @@ pub fn check_mesh_invariants(mesh: &MeshData) -> Vec<String> {
     // Triangle count is whole
     if !mesh.indices.len().is_multiple_of(3) {
         violations.push(format!(
-            "index count ({}) not divisible by 3", mesh.indices.len()
+            "index count ({}) not divisible by 3",
+            mesh.indices.len()
         ));
     }
 
     // No degenerate triangles
     let mut degen_count = 0;
     for tri in mesh.indices.chunks(3) {
-        if tri.len() < 3 { continue; }
+        if tri.len() < 3 {
+            continue;
+        }
         let (a, b, c) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
         if a >= mesh.positions.len() || b >= mesh.positions.len() || c >= mesh.positions.len() {
             continue;

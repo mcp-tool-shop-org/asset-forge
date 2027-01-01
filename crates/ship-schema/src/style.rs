@@ -178,7 +178,10 @@ mod tests {
                 };
                 let enforcer = StyleEnforcer::new(&law);
                 let res = enforcer.section_resolution();
-                assert!((8..=20).contains(&res), "resolution {res} out of range for dd={dd} ec={ec}");
+                assert!(
+                    (8..=20).contains(&res),
+                    "resolution {res} out of range for dd={dd} ec={ec}"
+                );
             }
         }
     }
@@ -201,7 +204,11 @@ mod tests {
         extreme.sheer = 1.0;
         let low_clamped = low_realism.enforce_hull(&extreme);
         let high_clamped = high_realism.enforce_hull(&extreme);
-        assert!(high_clamped.sheer <= low_clamped.sheer,
-            "high realism should clamp sheer tighter: {} vs {}", high_clamped.sheer, low_clamped.sheer);
+        assert!(
+            high_clamped.sheer <= low_clamped.sheer,
+            "high realism should clamp sheer tighter: {} vs {}",
+            high_clamped.sheer,
+            low_clamped.sheer
+        );
     }
 }

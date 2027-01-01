@@ -6,13 +6,13 @@ use crate::rig::RigAnchors;
 /// Sail anchor points — computed from rig anchors for downstream use.
 #[derive(Debug, Clone)]
 pub struct SailAnchors {
-    pub main_tack: [f64; 3],   // boom pivot (foot-mast junction)
-    pub main_clew: [f64; 3],   // boom tip (foot outer corner)
-    pub main_head: [f64; 3],   // gaff throat (head-mast junction)
-    pub main_peak: [f64; 3],   // gaff peak (head outer corner)
-    pub jib_tack: [f64; 3],    // bowsprit tip / lower forestay
-    pub jib_clew: [f64; 3],    // deck level near mast
-    pub jib_head: [f64; 3],    // forestay top
+    pub main_tack: [f64; 3], // boom pivot (foot-mast junction)
+    pub main_clew: [f64; 3], // boom tip (foot outer corner)
+    pub main_head: [f64; 3], // gaff throat (head-mast junction)
+    pub main_peak: [f64; 3], // gaff peak (head outer corner)
+    pub jib_tack: [f64; 3],  // bowsprit tip / lower forestay
+    pub jib_clew: [f64; 3],  // deck level near mast
+    pub jib_head: [f64; 3],  // forestay top
 }
 
 /// Compute sail anchor points from rig anchors.
@@ -38,10 +38,7 @@ pub fn compute_sail_anchors(rig: &RigAnchors) -> SailAnchors {
 /// - foot: boom (tack → clew)
 /// - head: gaff (head → peak)
 /// - leech: free trailing edge (clew → peak)
-pub fn generate_mainsail(
-    sail_anchors: &SailAnchors,
-    sail_spec: &SailSpec,
-) -> MeshData {
+pub fn generate_mainsail(sail_anchors: &SailAnchors, sail_spec: &SailSpec) -> MeshData {
     let mut mesh = MeshData::new(MeshGroup::SailMain);
 
     if sail_spec.reefed {
@@ -59,10 +56,10 @@ pub fn generate_mainsail(
     };
 
     // Four corner anchors
-    let tack = sail_anchors.main_tack;  // bottom-mast (luff-foot)
-    let clew = sail_anchors.main_clew;  // bottom-leech (foot-leech)
-    let head = sail_anchors.main_head;  // top-mast (luff-head)
-    let peak = sail_anchors.main_peak;  // top-leech (head-leech)
+    let tack = sail_anchors.main_tack; // bottom-mast (luff-foot)
+    let clew = sail_anchors.main_clew; // bottom-leech (foot-leech)
+    let head = sail_anchors.main_head; // top-mast (luff-head)
+    let peak = sail_anchors.main_peak; // top-leech (head-leech)
 
     // Generate vertices via bilinear interpolation with camber
     for j in 0..=segments_v {
@@ -98,8 +95,12 @@ pub fn generate_mainsail(
             let c = (j + 1) * cols + i + 1;
             let d = (j + 1) * cols + i;
 
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         }
     }
 
@@ -122,10 +123,7 @@ pub fn generate_mainsail(
 }
 
 /// Generate a reefed (shortened) mainsail.
-fn generate_reefed_mainsail(
-    sail_anchors: &SailAnchors,
-    sail_spec: &SailSpec,
-) -> MeshData {
+fn generate_reefed_mainsail(sail_anchors: &SailAnchors, sail_spec: &SailSpec) -> MeshData {
     // Reefed sail uses reduced height (60% of full)
     let mut reduced = sail_anchors.clone();
     reduced.main_head = lerp3(&sail_anchors.main_tack, &sail_anchors.main_head, 0.6);
@@ -139,10 +137,7 @@ fn generate_reefed_mainsail(
 
 /// Generate jib sail from sail anchors.
 /// The jib is a triangle: tack (bowsprit) → clew (deck) → head (forestay top).
-pub fn generate_jib(
-    sail_anchors: &SailAnchors,
-    sail_spec: &SailSpec,
-) -> MeshData {
+pub fn generate_jib(sail_anchors: &SailAnchors, sail_spec: &SailSpec) -> MeshData {
     let mut mesh = MeshData::new(MeshGroup::SailJib);
 
     if sail_spec.furled_jib {
@@ -180,9 +175,7 @@ pub fn generate_jib(
             let mut pos = lerp3(&bottom_left, &bottom_right, u_adjusted);
 
             // Camber
-            let camber = fullness * camber_peak
-                * (1.0 - (2.0 * u - 1.0).powi(2))
-                * (1.0 - v * 0.5);
+            let camber = fullness * camber_peak * (1.0 - (2.0 * u - 1.0).powi(2)) * (1.0 - v * 0.5);
             pos[1] += camber;
 
             mesh.positions.push(pos);
@@ -198,8 +191,12 @@ pub fn generate_jib(
             let c = (j + 1) * cols + i + 1;
             let d = (j + 1) * cols + i;
 
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         }
     }
 
@@ -221,10 +218,7 @@ pub fn generate_jib(
 }
 
 /// Generate a furled (rolled up) jib — compact cylinder at bowsprit.
-fn generate_furled_jib(
-    sail_anchors: &SailAnchors,
-    _sail_spec: &SailSpec,
-) -> MeshData {
+fn generate_furled_jib(sail_anchors: &SailAnchors, _sail_spec: &SailSpec) -> MeshData {
     let mut mesh = MeshData::new(MeshGroup::SailJib);
 
     // Simple rolled cylinder along the forestay line
@@ -238,13 +232,23 @@ fn generate_furled_jib(
     let dz = top[2] - base[2];
     let length = (dx * dx + dy * dy + dz * dz).sqrt();
 
-    if length < 1e-10 { return mesh; }
+    if length < 1e-10 {
+        return mesh;
+    }
 
     let dir = [dx / length, dy / length, dz / length];
-    let up = if dir[2].abs() < 0.9 { [0.0, 0.0, 1.0] } else { [1.0, 0.0, 0.0] };
+    let up = if dir[2].abs() < 0.9 {
+        [0.0, 0.0, 1.0]
+    } else {
+        [1.0, 0.0, 0.0]
+    };
     let right = cross(&dir, &up);
     let right_len = (right[0] * right[0] + right[1] * right[1] + right[2] * right[2]).sqrt();
-    let right = [right[0] / right_len, right[1] / right_len, right[2] / right_len];
+    let right = [
+        right[0] / right_len,
+        right[1] / right_len,
+        right[2] / right_len,
+    ];
     let up = cross(&right, &dir);
 
     for ring in 0..2 {
@@ -254,7 +258,11 @@ fn generate_furled_jib(
             let nx = right[0] * angle.cos() + up[0] * angle.sin();
             let ny = right[1] * angle.cos() + up[1] * angle.sin();
             let nz = right[2] * angle.cos() + up[2] * angle.sin();
-            mesh.positions.push([center[0] + nx * radius, center[1] + ny * radius, center[2] + nz * radius]);
+            mesh.positions.push([
+                center[0] + nx * radius,
+                center[1] + ny * radius,
+                center[2] + nz * radius,
+            ]);
             mesh.normals.push([nx, ny, nz]);
         }
     }
@@ -265,8 +273,12 @@ fn generate_furled_jib(
         let b = next as u32;
         let c = (sides + next) as u32;
         let d = (sides + i) as u32;
-        mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-        mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+        mesh.indices.push(a);
+        mesh.indices.push(b);
+        mesh.indices.push(c);
+        mesh.indices.push(a);
+        mesh.indices.push(c);
+        mesh.indices.push(d);
     }
 
     mesh
@@ -312,8 +324,16 @@ mod tests {
     fn mainsail_has_geometry() {
         let (anchors, spec) = make_sail_anchors();
         let mesh = generate_mainsail(&anchors, &spec.sails);
-        assert!(mesh.vertex_count() > 50, "mainsail should have vertices: {}", mesh.vertex_count());
-        assert!(mesh.triangle_count() > 50, "mainsail should have triangles: {}", mesh.triangle_count());
+        assert!(
+            mesh.vertex_count() > 50,
+            "mainsail should have vertices: {}",
+            mesh.vertex_count()
+        );
+        assert!(
+            mesh.triangle_count() > 50,
+            "mainsail should have triangles: {}",
+            mesh.triangle_count()
+        );
     }
 
     #[test]
@@ -328,7 +348,11 @@ mod tests {
     fn jib_has_geometry() {
         let (anchors, spec) = make_sail_anchors();
         let mesh = generate_jib(&anchors, &spec.sails);
-        assert!(mesh.vertex_count() > 30, "jib should have vertices: {}", mesh.vertex_count());
+        assert!(
+            mesh.vertex_count() > 30,
+            "jib should have vertices: {}",
+            mesh.vertex_count()
+        );
     }
 
     #[test]
@@ -345,8 +369,12 @@ mod tests {
         let full_z_span = full_bb.1[2] - full_bb.0[2];
         let reefed_z_span = reefed_bb.1[2] - reefed_bb.0[2];
 
-        assert!(reefed_z_span < full_z_span,
-            "reefed z-span ({}) should be less than full ({})", reefed_z_span, full_z_span);
+        assert!(
+            reefed_z_span < full_z_span,
+            "reefed z-span ({}) should be less than full ({})",
+            reefed_z_span,
+            full_z_span
+        );
     }
 
     #[test]
@@ -358,9 +386,12 @@ mod tests {
         furled_spec.furled_jib = true;
         let furled = generate_jib(&anchors, &furled_spec);
 
-        assert!(furled.vertex_count() < full_jib.vertex_count(),
+        assert!(
+            furled.vertex_count() < full_jib.vertex_count(),
             "furled jib ({}) should have fewer verts than full ({})",
-            furled.vertex_count(), full_jib.vertex_count());
+            furled.vertex_count(),
+            full_jib.vertex_count()
+        );
     }
 
     #[test]
@@ -370,7 +401,11 @@ mod tests {
 
         // Should have doubled vertices (front + back)
         // Segments: (8+1)*(6+1) = 63 per side, 126 total
-        assert!(mesh.vertex_count() > 100, "should have front+back: {}", mesh.vertex_count());
+        assert!(
+            mesh.vertex_count() > 100,
+            "should have front+back: {}",
+            mesh.vertex_count()
+        );
     }
 
     #[test]
@@ -378,7 +413,10 @@ mod tests {
         let (sail_anchors, _) = make_sail_anchors();
 
         // Main tack should be at boom pivot
-        assert!(sail_anchors.main_tack[2] > 0.0, "main tack should be above waterline");
+        assert!(
+            sail_anchors.main_tack[2] > 0.0,
+            "main tack should be above waterline"
+        );
         // Jib tack should be forward
         assert!(sail_anchors.jib_tack[0] > 3.0, "jib tack should be forward");
         // Jib head should be high
@@ -392,12 +430,17 @@ mod tests {
             let enforcer = StyleEnforcer::new(&spec.style);
             let curves = HullCurves::from_spec(&spec.dimensions, &spec.hull, &enforcer).unwrap();
             let stations = compute_stations(&curves, spec.dimensions.overall_length);
-            let rig_anchors = compute_rig_anchors(&spec.rig, &spec.deck, &spec.dimensions, &stations);
+            let rig_anchors =
+                compute_rig_anchors(&spec.rig, &spec.deck, &spec.dimensions, &stations);
             let sail_anchors = compute_sail_anchors(&rig_anchors);
 
             let main = generate_mainsail(&sail_anchors, &spec.sails);
             assert!(!main.has_invalid_positions(), "{:?} mainsail invalid", arch);
-            assert!(main.vertex_count() > 30, "{:?} mainsail too few verts", arch);
+            assert!(
+                main.vertex_count() > 30,
+                "{:?} mainsail too few verts",
+                arch
+            );
 
             let jib = generate_jib(&sail_anchors, &spec.sails);
             assert!(!jib.has_invalid_positions(), "{:?} jib invalid", arch);

@@ -1,5 +1,5 @@
-use ship_hull::generate::generate_ship;
 use ship_export::export_glb;
+use ship_hull::generate::generate_ship;
 use ship_schema::spec::SloopVariantArchetype;
 use ship_testkit::fixtures::{all_fixtures, reference_ship};
 use ship_testkit::invariants::check_mesh_invariants;
@@ -13,12 +13,21 @@ fn all_archetypes_generate_clean_ships() {
 
         for mesh in &result.meshes {
             let violations = check_mesh_invariants(mesh);
-            assert!(violations.is_empty(),
-                "{}: {} violations: {:?}", spec.name, mesh.group.node_name(), violations);
+            assert!(
+                violations.is_empty(),
+                "{}: {} violations: {:?}",
+                spec.name,
+                mesh.group.node_name(),
+                violations
+            );
         }
 
-        assert!(result.warnings.is_empty(),
-            "{}: generator warnings: {:?}", spec.name, result.warnings);
+        assert!(
+            result.warnings.is_empty(),
+            "{}: generator warnings: {:?}",
+            spec.name,
+            result.warnings
+        );
     }
 }
 
@@ -35,16 +44,38 @@ fn all_archetypes_export_valid_glb() {
         assert_eq!(glb.len(), stated_len, "{}: length mismatch", spec.name);
 
         // Manifest coherent
-        assert!(manifest.vertex_count > 200, "{}: too few vertices: {}", spec.name, manifest.vertex_count);
-        assert!(manifest.triangle_count > 150, "{}: too few triangles: {}", spec.name, manifest.triangle_count);
-        assert!(manifest.mesh_groups.contains(&"Hull".to_string()),
-            "{}: missing Hull group", spec.name);
-        assert!(manifest.mesh_groups.contains(&"Deck".to_string()),
-            "{}: missing Deck group", spec.name);
-        assert!(manifest.mesh_groups.contains(&"Mast_Main".to_string()),
-            "{}: missing Mast_Main group", spec.name);
-        assert!(manifest.mesh_groups.contains(&"Sail_Main".to_string()),
-            "{}: missing Sail_Main group", spec.name);
+        assert!(
+            manifest.vertex_count > 200,
+            "{}: too few vertices: {}",
+            spec.name,
+            manifest.vertex_count
+        );
+        assert!(
+            manifest.triangle_count > 150,
+            "{}: too few triangles: {}",
+            spec.name,
+            manifest.triangle_count
+        );
+        assert!(
+            manifest.mesh_groups.contains(&"Hull".to_string()),
+            "{}: missing Hull group",
+            spec.name
+        );
+        assert!(
+            manifest.mesh_groups.contains(&"Deck".to_string()),
+            "{}: missing Deck group",
+            spec.name
+        );
+        assert!(
+            manifest.mesh_groups.contains(&"Mast_Main".to_string()),
+            "{}: missing Mast_Main group",
+            spec.name
+        );
+        assert!(
+            manifest.mesh_groups.contains(&"Sail_Main".to_string()),
+            "{}: missing Sail_Main group",
+            spec.name
+        );
     }
 }
 
@@ -57,20 +88,32 @@ fn reference_ship_metrics_in_expected_range() {
     let metrics = aggregate_metrics(&mesh_refs);
 
     // X span should roughly match overall_length (10m) plus bowsprit
-    assert!(metrics.x_span > 8.0 && metrics.x_span < 16.0,
-        "x span should be ~10-14m (hull + bowsprit): {}", metrics.x_span);
+    assert!(
+        metrics.x_span > 8.0 && metrics.x_span < 16.0,
+        "x span should be ~10-14m (hull + bowsprit): {}",
+        metrics.x_span
+    );
 
     // Y span should roughly match beam (3.2m)
-    assert!(metrics.y_span > 2.0 && metrics.y_span < 5.0,
-        "y span should be ~3.2m: {}", metrics.y_span);
+    assert!(
+        metrics.y_span > 2.0 && metrics.y_span < 5.0,
+        "y span should be ~3.2m: {}",
+        metrics.y_span
+    );
 
     // Z span should include mast height
-    assert!(metrics.z_span > 5.0,
-        "z span should include mast (~8.6m): {}", metrics.z_span);
+    assert!(
+        metrics.z_span > 5.0,
+        "z span should include mast (~8.6m): {}",
+        metrics.z_span
+    );
 
     // Vertex count should be substantial with all parts
-    assert!(metrics.vertex_count > 500,
-        "full ship vertex count: {}", metrics.vertex_count);
+    assert!(
+        metrics.vertex_count > 500,
+        "full ship vertex count: {}",
+        metrics.vertex_count
+    );
 }
 
 #[test]
@@ -84,12 +127,22 @@ fn archetype_dimensions_match_spec() {
 
         // X span should cover hull + bowsprit
         let expected_x = spec.dimensions.overall_length + spec.dimensions.bowsprit_length;
-        assert!(metrics.x_span > expected_x * 0.6 && metrics.x_span < expected_x * 1.5,
-            "{:?}: x span {:.1} vs expected ~{:.1}", arch, metrics.x_span, expected_x);
+        assert!(
+            metrics.x_span > expected_x * 0.6 && metrics.x_span < expected_x * 1.5,
+            "{:?}: x span {:.1} vs expected ~{:.1}",
+            arch,
+            metrics.x_span,
+            expected_x
+        );
 
         // Z span should include mast height
-        assert!(metrics.z_span > spec.dimensions.mast_height * 0.5,
-            "{:?}: z span {:.1} should include mast {:.1}", arch, metrics.z_span, spec.dimensions.mast_height);
+        assert!(
+            metrics.z_span > spec.dimensions.mast_height * 0.5,
+            "{:?}: z span {:.1} should include mast {:.1}",
+            arch,
+            metrics.z_span,
+            spec.dimensions.mast_height
+        );
     }
 }
 
@@ -111,8 +164,12 @@ fn spec_to_glb_roundtrip_for_all_archetypes() {
         // Verify
         assert_eq!(&glb[0..4], b"glTF");
         assert!(manifest.vertex_count > 200);
-        assert!(manifest.mesh_groups.len() >= 10,
-            "{:?}: expected >= 10 mesh groups, got {}", arch, manifest.mesh_groups.len());
+        assert!(
+            manifest.mesh_groups.len() >= 10,
+            "{:?}: expected >= 10 mesh groups, got {}",
+            arch,
+            manifest.mesh_groups.len()
+        );
 
         // Manifest serializes cleanly
         let manifest_json = serde_json::to_string(&manifest).unwrap();
@@ -126,12 +183,18 @@ fn beam_peak_location_per_archetype() {
         let spec = arch.default_spec();
         let result = generate_ship(&spec).unwrap();
 
-        let widest = result.stations.iter()
+        let widest = result
+            .stations
+            .iter()
             .max_by(|a, b| a.half_beam.partial_cmp(&b.half_beam).unwrap())
             .unwrap();
 
-        assert!(widest.u > 0.25 && widest.u < 0.65,
-            "{:?}: beam peaks at u={}, expected 0.25-0.65", arch, widest.u);
+        assert!(
+            widest.u > 0.25 && widest.u < 0.65,
+            "{:?}: beam peaks at u={}, expected 0.25-0.65",
+            arch,
+            widest.u
+        );
     }
 }
 
@@ -140,17 +203,29 @@ fn full_ship_has_named_groups() {
     let spec = reference_ship();
     let result = generate_ship(&spec).unwrap();
 
-    let groups: Vec<&str> = result.meshes.iter()
-        .map(|m| m.group.node_name())
-        .collect();
+    let groups: Vec<&str> = result.meshes.iter().map(|m| m.group.node_name()).collect();
 
-    let expected = ["Hull", "Deck", "Rail", "Quarterdeck", "Cabin",
-                    "Mast_Main", "Bowsprit", "Boom", "Gaff", "Rigging",
-                    "Sail_Main", "Sail_Jib_01"];
+    let expected = [
+        "Hull",
+        "Deck",
+        "Rail",
+        "Quarterdeck",
+        "Cabin",
+        "Mast_Main",
+        "Bowsprit",
+        "Boom",
+        "Gaff",
+        "Rigging",
+        "Sail_Main",
+        "Sail_Jib_01",
+    ];
 
     for name in &expected {
-        assert!(groups.contains(name),
-            "missing expected group: {name}. Present: {:?}", groups);
+        assert!(
+            groups.contains(name),
+            "missing expected group: {name}. Present: {:?}",
+            groups
+        );
     }
 }
 
@@ -163,22 +238,34 @@ fn rig_anchors_contract_valid() {
         let a = &result.rig_anchors;
 
         // Mast on centerline
-        assert!((a.mast_base[1]).abs() < 1e-10, "{:?}: mast off centerline", arch);
+        assert!(
+            (a.mast_base[1]).abs() < 1e-10,
+            "{:?}: mast off centerline",
+            arch
+        );
 
         // Mast top above base
-        assert!(a.mast_top[2] > a.mast_base[2] + 3.0,
-            "{:?}: mast too short", arch);
+        assert!(
+            a.mast_top[2] > a.mast_base[2] + 3.0,
+            "{:?}: mast too short",
+            arch
+        );
 
         // Bowsprit forward
-        assert!(a.bowsprit_tip[0] > a.bowsprit_base[0],
-            "{:?}: bowsprit not forward", arch);
+        assert!(
+            a.bowsprit_tip[0] > a.bowsprit_base[0],
+            "{:?}: bowsprit not forward",
+            arch
+        );
 
         // Boom aft
-        assert!(a.boom_tip[0] < a.boom_pivot[0],
-            "{:?}: boom not aft", arch);
+        assert!(a.boom_tip[0] < a.boom_pivot[0], "{:?}: boom not aft", arch);
 
         // Gaff upward
-        assert!(a.gaff_peak[2] > a.gaff_throat[2],
-            "{:?}: gaff not upward", arch);
+        assert!(
+            a.gaff_peak[2] > a.gaff_throat[2],
+            "{:?}: gaff not upward",
+            arch
+        );
     }
 }

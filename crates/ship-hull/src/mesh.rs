@@ -78,16 +78,16 @@ impl MeshData {
 
     /// Check if any positions contain NaN or infinity.
     pub fn has_invalid_positions(&self) -> bool {
-        self.positions.iter().any(|p| {
-            p.iter().any(|v| !v.is_finite())
-        })
+        self.positions
+            .iter()
+            .any(|p| p.iter().any(|v| !v.is_finite()))
     }
 
     /// Check if any normals contain NaN or infinity.
     pub fn has_invalid_normals(&self) -> bool {
-        self.normals.iter().any(|n| {
-            n.iter().any(|v| !v.is_finite())
-        })
+        self.normals
+            .iter()
+            .any(|n| n.iter().any(|v| !v.is_finite()))
     }
 
     /// Compute axis-aligned bounding box. Returns (min, max) or None if empty.

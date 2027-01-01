@@ -7,10 +7,7 @@ use crate::mesh::{MeshData, MeshGroup};
 ///
 /// Open rail: thin posts + top rail (simplified as extruded strip).
 /// Solid bulwark: thicker wall rising from deck edge.
-pub fn generate_rail(
-    rim: &[DeckRimPoint],
-    deck: &DeckSpec,
-) -> MeshData {
+pub fn generate_rail(rim: &[DeckRimPoint], deck: &DeckSpec) -> MeshData {
     let mut mesh = MeshData::new(MeshGroup::Rail);
 
     if rim.len() < 2 {
@@ -30,7 +27,7 @@ pub fn generate_rail(
     match deck.bulwark_style {
         BulwarkStyle::OpenRail => {
             // Simple top rail strip on each side
-            generate_rail_strip(&mut mesh, rim, height, thickness, true);  // starboard
+            generate_rail_strip(&mut mesh, rim, height, thickness, true); // starboard
             generate_rail_strip(&mut mesh, rim, height, thickness, false); // port
         }
         BulwarkStyle::SolidLow | BulwarkStyle::SolidMedium => {
@@ -60,16 +57,29 @@ fn generate_rail_strip(
 
     // Two rows of vertices: bottom (deck edge) and top (rail top)
     for point in rim {
-        let y = if starboard { point.y_starboard } else { point.y_port };
+        let y = if starboard {
+            point.y_starboard
+        } else {
+            point.y_port
+        };
         let outward = if starboard { thickness } else { -thickness };
 
         // Bottom outer
         mesh.positions.push([point.x, y + outward, point.z]);
-        mesh.normals.push(if starboard { [0.0, 1.0, 0.0] } else { [0.0, -1.0, 0.0] });
+        mesh.normals.push(if starboard {
+            [0.0, 1.0, 0.0]
+        } else {
+            [0.0, -1.0, 0.0]
+        });
 
         // Top outer
-        mesh.positions.push([point.x, y + outward, point.z + height]);
-        mesh.normals.push(if starboard { [0.0, 1.0, 0.0] } else { [0.0, -1.0, 0.0] });
+        mesh.positions
+            .push([point.x, y + outward, point.z + height]);
+        mesh.normals.push(if starboard {
+            [0.0, 1.0, 0.0]
+        } else {
+            [0.0, -1.0, 0.0]
+        });
     }
 
     // Connect strips between stations
@@ -80,11 +90,19 @@ fn generate_rail_strip(
         let d = base_idx + (s + 1) * 2;
 
         if starboard {
-            mesh.indices.push(a); mesh.indices.push(d); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(b);
+            mesh.indices.push(a);
+            mesh.indices.push(d);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(b);
         } else {
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         }
     }
 }
@@ -99,11 +117,19 @@ fn generate_bulwark_wall(
 ) {
     let base_idx = mesh.positions.len() as u32;
     let outward_sign: f64 = if starboard { 1.0 } else { -1.0 };
-    let normal_out = if starboard { [0.0, 1.0, 0.0] } else { [0.0, -1.0, 0.0] };
+    let normal_out = if starboard {
+        [0.0, 1.0, 0.0]
+    } else {
+        [0.0, -1.0, 0.0]
+    };
 
     // Outer face: 2 verts per station (bottom, top)
     for point in rim {
-        let y = if starboard { point.y_starboard } else { point.y_port };
+        let y = if starboard {
+            point.y_starboard
+        } else {
+            point.y_port
+        };
         let y_outer = y + outward_sign * thickness;
 
         mesh.positions.push([point.x, y_outer, point.z]);
@@ -121,11 +147,19 @@ fn generate_bulwark_wall(
         let d = base_idx + (s + 1) * 2;
 
         if starboard {
-            mesh.indices.push(a); mesh.indices.push(d); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(b);
+            mesh.indices.push(a);
+            mesh.indices.push(d);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(b);
         } else {
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         }
     }
 
@@ -134,7 +168,11 @@ fn generate_bulwark_wall(
     let normal_in = [0.0, -outward_sign, 0.0];
 
     for point in rim {
-        let y = if starboard { point.y_starboard } else { point.y_port };
+        let y = if starboard {
+            point.y_starboard
+        } else {
+            point.y_port
+        };
 
         mesh.positions.push([point.x, y, point.z]);
         mesh.normals.push(normal_in);
@@ -151,11 +189,19 @@ fn generate_bulwark_wall(
 
         if starboard {
             // Reverse winding for inner face
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         } else {
-            mesh.indices.push(a); mesh.indices.push(d); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(b);
+            mesh.indices.push(a);
+            mesh.indices.push(d);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(b);
         }
     }
 
@@ -164,7 +210,11 @@ fn generate_bulwark_wall(
     let normal_up = [0.0, 0.0, 1.0];
 
     for point in rim {
-        let y = if starboard { point.y_starboard } else { point.y_port };
+        let y = if starboard {
+            point.y_starboard
+        } else {
+            point.y_port
+        };
         let y_outer = y + outward_sign * thickness;
 
         mesh.positions.push([point.x, y, point.z + height]);
@@ -181,11 +231,19 @@ fn generate_bulwark_wall(
         let d = cap_base + (s + 1) * 2;
 
         if starboard {
-            mesh.indices.push(a); mesh.indices.push(d); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(b);
+            mesh.indices.push(a);
+            mesh.indices.push(d);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(b);
         } else {
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         }
     }
 }
@@ -208,7 +266,8 @@ pub fn generate_quarterdeck(
     let u_end = (deck.quarterdeck_length / overall_length).min(0.35);
 
     // Find rim points that fall within the quarterdeck zone
-    let qd_points: Vec<&DeckRimPoint> = rim.iter()
+    let qd_points: Vec<&DeckRimPoint> = rim
+        .iter()
         .filter(|p| {
             let u = (p.x / overall_length) + 0.5;
             u <= u_end + 0.01
@@ -225,7 +284,8 @@ pub fn generate_quarterdeck(
         for j in 0..=segments {
             let t = j as f64 / segments as f64;
             let y = point.y_port + (point.y_starboard - point.y_port) * t;
-            mesh.positions.push([point.x, y, point.z + quarterdeck_height]);
+            mesh.positions
+                .push([point.x, y, point.z + quarterdeck_height]);
             mesh.normals.push([0.0, 0.0, 1.0]);
         }
     }
@@ -242,8 +302,12 @@ pub fn generate_quarterdeck(
             let c = base_next + j + 1;
             let d = base_next + j;
 
-            mesh.indices.push(a); mesh.indices.push(d); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(b);
+            mesh.indices.push(a);
+            mesh.indices.push(d);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(b);
         }
     }
 
@@ -259,7 +323,8 @@ pub fn generate_quarterdeck(
             mesh.normals.push([1.0, 0.0, 0.0]);
 
             // Top edge (quarterdeck level)
-            mesh.positions.push([front_point.x, y, front_point.z + quarterdeck_height]);
+            mesh.positions
+                .push([front_point.x, y, front_point.z + quarterdeck_height]);
             mesh.normals.push([1.0, 0.0, 0.0]);
         }
 
@@ -269,8 +334,12 @@ pub fn generate_quarterdeck(
             let c = step_base + (j + 1) * 2 + 1;
             let d = step_base + (j + 1) * 2;
 
-            mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-            mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+            mesh.indices.push(a);
+            mesh.indices.push(b);
+            mesh.indices.push(c);
+            mesh.indices.push(a);
+            mesh.indices.push(c);
+            mesh.indices.push(d);
         }
     }
 
@@ -302,20 +371,36 @@ mod tests {
         let curves = HullCurves::from_spec(&spec.dimensions, &spec.hull, &enforcer).unwrap();
         let stations = compute_stations(&curves, spec.dimensions.overall_length);
         let rim = extract_deck_rim(&stations);
-        generate_quarterdeck(&rim, &spec.deck, spec.hull.quarterdeck_height, spec.dimensions.overall_length)
+        generate_quarterdeck(
+            &rim,
+            &spec.deck,
+            spec.hull.quarterdeck_height,
+            spec.dimensions.overall_length,
+        )
     }
 
     #[test]
     fn rail_has_geometry() {
         let mesh = make_rail_mesh();
-        assert!(mesh.vertex_count() > 20, "rail should have vertices: {}", mesh.vertex_count());
-        assert!(mesh.triangle_count() > 10, "rail should have triangles: {}", mesh.triangle_count());
+        assert!(
+            mesh.vertex_count() > 20,
+            "rail should have vertices: {}",
+            mesh.vertex_count()
+        );
+        assert!(
+            mesh.triangle_count() > 10,
+            "rail should have triangles: {}",
+            mesh.triangle_count()
+        );
     }
 
     #[test]
     fn rail_no_invalid_data() {
         let mesh = make_rail_mesh();
-        assert!(!mesh.has_invalid_positions(), "no NaN/Inf in rail positions");
+        assert!(
+            !mesh.has_invalid_positions(),
+            "no NaN/Inf in rail positions"
+        );
         assert!(!mesh.has_invalid_normals(), "no NaN/Inf in rail normals");
     }
 
@@ -331,8 +416,16 @@ mod tests {
     #[test]
     fn quarterdeck_has_geometry() {
         let mesh = make_quarterdeck_mesh();
-        assert!(mesh.vertex_count() > 4, "quarterdeck should have vertices: {}", mesh.vertex_count());
-        assert!(mesh.triangle_count() > 2, "quarterdeck should have triangles: {}", mesh.triangle_count());
+        assert!(
+            mesh.vertex_count() > 4,
+            "quarterdeck should have vertices: {}",
+            mesh.vertex_count()
+        );
+        assert!(
+            mesh.triangle_count() > 2,
+            "quarterdeck should have triangles: {}",
+            mesh.triangle_count()
+        );
     }
 
     #[test]
@@ -342,7 +435,12 @@ mod tests {
         let curves = HullCurves::from_spec(&spec.dimensions, &spec.hull, &enforcer).unwrap();
         let stations = compute_stations(&curves, spec.dimensions.overall_length);
         let rim = extract_deck_rim(&stations);
-        let qd = generate_quarterdeck(&rim, &spec.deck, spec.hull.quarterdeck_height, spec.dimensions.overall_length);
+        let qd = generate_quarterdeck(
+            &rim,
+            &spec.deck,
+            spec.hull.quarterdeck_height,
+            spec.dimensions.overall_length,
+        );
 
         if let Some((_, max)) = qd.bounding_box() {
             let deck_z = rim[0].z; // stern deck height
@@ -355,7 +453,11 @@ mod tests {
         let mesh = make_quarterdeck_mesh();
         if let Some((_min, max)) = mesh.bounding_box() {
             // Quarterdeck should be in aft half (x < 0 since stern is -L/2)
-            assert!(max[0] < 2.0, "quarterdeck should stay aft, max_x={}", max[0]);
+            assert!(
+                max[0] < 2.0,
+                "quarterdeck should stay aft, max_x={}",
+                max[0]
+            );
         }
     }
 
@@ -376,9 +478,12 @@ mod tests {
         let solid_rail = generate_rail(&rim, &solid_deck);
 
         // Solid bulwark should have more geometry (inner + outer + cap)
-        assert!(solid_rail.vertex_count() > open_rail.vertex_count(),
+        assert!(
+            solid_rail.vertex_count() > open_rail.vertex_count(),
             "solid bulwark ({}) should have more verts than open rail ({})",
-            solid_rail.vertex_count(), open_rail.vertex_count());
+            solid_rail.vertex_count(),
+            open_rail.vertex_count()
+        );
     }
 
     #[test]
@@ -391,11 +496,24 @@ mod tests {
             let rim = extract_deck_rim(&stations);
 
             let rail = generate_rail(&rim, &spec.deck);
-            assert!(!rail.has_invalid_positions(), "{:?} rail has invalid positions", arch);
+            assert!(
+                !rail.has_invalid_positions(),
+                "{:?} rail has invalid positions",
+                arch
+            );
             assert!(rail.vertex_count() > 0, "{:?} rail has no vertices", arch);
 
-            let qd = generate_quarterdeck(&rim, &spec.deck, spec.hull.quarterdeck_height, spec.dimensions.overall_length);
-            assert!(!qd.has_invalid_positions(), "{:?} quarterdeck has invalid positions", arch);
+            let qd = generate_quarterdeck(
+                &rim,
+                &spec.deck,
+                spec.hull.quarterdeck_height,
+                spec.dimensions.overall_length,
+            );
+            assert!(
+                !qd.has_invalid_positions(),
+                "{:?} quarterdeck has invalid positions",
+                arch
+            );
         }
     }
 }

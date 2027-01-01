@@ -51,7 +51,11 @@ pub fn aggregate_metrics(meshes: &[&MeshData]) -> MeshMetrics {
         }
     }
 
-    let bb = if has_data { Some((global_min, global_max)) } else { None };
+    let bb = if has_data {
+        Some((global_min, global_max))
+    } else {
+        None
+    };
     let (x_span, y_span, z_span) = if let Some((min, max)) = bb {
         (max[0] - min[0], max[1] - min[1], max[2] - min[2])
     } else {
