@@ -5,19 +5,24 @@ use crate::station::StationLandmarks;
 /// Loft a hull mesh from a sequence of section profiles at their stations.
 /// Generates quads (as triangle pairs) between adjacent sections.
 /// Returns a single MeshData for the Hull group.
-pub fn loft_hull(
-    stations: &[StationLandmarks],
-    sections: &[SectionProfile],
-) -> MeshData {
-    assert_eq!(stations.len(), sections.len(), "stations and sections must match");
+pub fn loft_hull(stations: &[StationLandmarks], sections: &[SectionProfile]) -> MeshData {
+    assert_eq!(
+        stations.len(),
+        sections.len(),
+        "stations and sections must match"
+    );
     assert!(stations.len() >= 2, "need at least 2 stations to loft");
 
     let mut mesh = MeshData::new(MeshGroup::Hull);
 
     // Build full section rings (port + starboard) for each station
-    let rings: Vec<Vec<[f64; 3]>> = stations.iter().zip(sections.iter())
+    let rings: Vec<Vec<[f64; 3]>> = stations
+        .iter()
+        .zip(sections.iter())
         .map(|(station, section)| {
-            section.full_section().iter()
+            section
+                .full_section()
+                .iter()
                 .map(|p| [station.x, p.y, p.z])
                 .collect()
         })
@@ -26,8 +31,12 @@ pub fn loft_hull(
     // All rings should have the same number of points
     let ring_len = rings[0].len();
     for (i, ring) in rings.iter().enumerate() {
-        assert_eq!(ring.len(), ring_len,
-            "ring {i} has {} points, expected {ring_len}", ring.len());
+        assert_eq!(
+            ring.len(),
+            ring_len,
+            "ring {i} has {} points, expected {ring_len}",
+            ring.len()
+        );
     }
 
     // Add all vertices
@@ -84,7 +93,9 @@ fn compute_normals(mesh: &mut MeshData) {
     mesh.normals = vec![[0.0; 3]; mesh.positions.len()];
 
     for tri in mesh.indices.chunks(3) {
-        if tri.len() < 3 { continue; }
+        if tri.len() < 3 {
+            continue;
+        }
         let (ia, ib, ic) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
         let a = mesh.positions[ia];
         let b = mesh.positions[ib];
@@ -141,15 +152,26 @@ mod tests {
             spec.hull.fullness,
             spec.style.edge_chunkiness,
         );
-        let sections: Vec<_> = stations.iter().map(|s| sample_section(s, &config)).collect();
+        let sections: Vec<_> = stations
+            .iter()
+            .map(|s| sample_section(s, &config))
+            .collect();
         loft_hull(&stations, &sections)
     }
 
     #[test]
     fn hull_has_vertices_and_triangles() {
         let mesh = generate_classic_hull();
-        assert!(mesh.vertex_count() > 100, "hull should have substantial vertices: {}", mesh.vertex_count());
-        assert!(mesh.triangle_count() > 100, "hull should have substantial triangles: {}", mesh.triangle_count());
+        assert!(
+            mesh.vertex_count() > 100,
+            "hull should have substantial vertices: {}",
+            mesh.vertex_count()
+        );
+        assert!(
+            mesh.triangle_count() > 100,
+            "hull should have substantial triangles: {}",
+            mesh.triangle_count()
+        );
     }
 
     #[test]
@@ -169,8 +191,10 @@ mod tests {
         let mesh = generate_classic_hull();
         for (i, n) in mesh.normals.iter().enumerate() {
             let len = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
-            assert!((len - 1.0).abs() < 0.01 || len < 1e-10,
-                "normal {i} should be unit length, got {len}");
+            assert!(
+                (len - 1.0).abs() < 0.01 || len < 1e-10,
+                "normal {i} should be unit length, got {len}"
+            );
         }
     }
 
@@ -195,9 +219,14 @@ mod tests {
             let edge1 = [pb[0] - pa[0], pb[1] - pa[1], pb[2] - pa[2]];
             let edge2 = [pc[0] - pa[0], pc[1] - pa[1], pc[2] - pa[2]];
             let normal = cross(edge1, edge2);
-            let area = (normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]).sqrt() * 0.5;
+            let area = (normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2])
+                .sqrt()
+                * 0.5;
 
-            assert!(area > 1e-12, "degenerate triangle found: verts {a},{b},{c}, area={area}");
+            assert!(
+                area > 1e-12,
+                "degenerate triangle found: verts {a},{b},{c}, area={area}"
+            );
         }
     }
 
@@ -209,17 +238,29 @@ mod tests {
 
         // X span should be close to overall_length
         let x_span = max[0] - min[0];
-        assert!(x_span > spec.dimensions.overall_length * 0.8,
-            "x span {x_span} too small for length {}", spec.dimensions.overall_length);
-        assert!(x_span < spec.dimensions.overall_length * 1.2,
-            "x span {x_span} too large for length {}", spec.dimensions.overall_length);
+        assert!(
+            x_span > spec.dimensions.overall_length * 0.8,
+            "x span {x_span} too small for length {}",
+            spec.dimensions.overall_length
+        );
+        assert!(
+            x_span < spec.dimensions.overall_length * 1.2,
+            "x span {x_span} too large for length {}",
+            spec.dimensions.overall_length
+        );
 
         // Y span should be close to beam (full width)
         let y_span = max[1] - min[1];
-        assert!(y_span > spec.dimensions.beam * 0.5,
-            "y span {y_span} too small for beam {}", spec.dimensions.beam);
-        assert!(y_span < spec.dimensions.beam * 1.5,
-            "y span {y_span} too large for beam {}", spec.dimensions.beam);
+        assert!(
+            y_span > spec.dimensions.beam * 0.5,
+            "y span {y_span} too small for beam {}",
+            spec.dimensions.beam
+        );
+        assert!(
+            y_span < spec.dimensions.beam * 1.5,
+            "y span {y_span} too large for beam {}",
+            spec.dimensions.beam
+        );
     }
 
     #[test]
@@ -234,11 +275,22 @@ mod tests {
                 spec.hull.fullness,
                 spec.style.edge_chunkiness,
             );
-            let sections: Vec<_> = stations.iter().map(|s| sample_section(s, &config)).collect();
+            let sections: Vec<_> = stations
+                .iter()
+                .map(|s| sample_section(s, &config))
+                .collect();
             let mesh = loft_hull(&stations, &sections);
 
-            assert!(!mesh.has_invalid_positions(), "{:?} has invalid positions", arch);
-            assert!(!mesh.has_invalid_normals(), "{:?} has invalid normals", arch);
+            assert!(
+                !mesh.has_invalid_positions(),
+                "{:?} has invalid positions",
+                arch
+            );
+            assert!(
+                !mesh.has_invalid_normals(),
+                "{:?} has invalid normals",
+                arch
+            );
             assert!(mesh.vertex_count() > 50, "{:?} too few vertices", arch);
             assert!(mesh.triangle_count() > 50, "{:?} too few triangles", arch);
 

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Enable with git config --local core.hooksPath .githooks
+set -eu
+git diff --cached --quiet -- '*.rs' Cargo.toml '*/Cargo.toml' && exit 0
+if ! git diff --quiet -- '*.rs' Cargo.toml '*/Cargo.toml'; then
+  # For partial commits, check the exact staged tree without editing the worktree.
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  git checkout-index --all --prefix="$tmp/"
+  (cd "$tmp" && cargo fmt --all -- --check)
+  exit 0
+fi
+cargo fmt --all -- --check

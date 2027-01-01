@@ -16,6 +16,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": ".githooks",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": ".github",
       "qualifyingSourceCommits": 0,
       "rebaseline": null
@@ -149,8 +165,13 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 9,
-        "lines": 54,
+        "commits": 1,
+        "lines": 25,
+        "path": ".github/dependabot.yml"
+      },
+      {
+        "commits": 10,
+        "lines": 67,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -159,29 +180,199 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 7,
-        "lines": 165,
-        "path": "atlas/README.md"
+        "commits": 1,
+        "lines": 2,
+        "path": ".gitignore"
       },
       {
         "commits": 1,
-        "lines": 30,
+        "lines": 43,
+        "path": "CONTRIBUTING.md"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "Cargo.lock"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "Cargo.toml"
+      },
+      {
+        "commits": 2,
+        "lines": 2,
+        "path": "README.md"
+      },
+      {
+        "commits": 8,
+        "lines": 216,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 2,
+        "lines": 34,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 7,
-        "lines": 481,
+        "commits": 8,
+        "lines": 807,
         "path": "atlas/page.json"
       },
       {
-        "commits": 7,
-        "lines": 733,
+        "commits": 8,
+        "lines": 864,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 7,
-        "lines": 3014,
+        "commits": 8,
+        "lines": 3478,
         "path": "atlas/structure.json"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "crates/ship-export/examples/export_all.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "crates/ship-export/src/gltf.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": "crates/ship-export/src/groups.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "crates/ship-hull/src/caps.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "crates/ship-hull/src/curves.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 68,
+        "path": "crates/ship-hull/src/deck.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 86,
+        "path": "crates/ship-hull/src/generate.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 108,
+        "path": "crates/ship-hull/src/loft.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "crates/ship-hull/src/longitudinal.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "crates/ship-hull/src/mesh.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 216,
+        "path": "crates/ship-hull/src/rail.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 155,
+        "path": "crates/ship-hull/src/rig.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 145,
+        "path": "crates/ship-hull/src/sails.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "crates/ship-hull/src/section.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "crates/ship-hull/src/station.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 155,
+        "path": "crates/ship-hull/src/superstructure.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "crates/ship-hull/src/validate.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 33,
+        "path": "crates/ship-schema/src/migrate.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "crates/ship-schema/src/spec.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 15,
+        "path": "crates/ship-schema/src/style.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 148,
+        "path": "crates/ship-schema/src/validate.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 10,
+        "path": "crates/ship-testkit/src/invariants.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "crates/ship-testkit/src/metrics.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 322,
+        "path": "crates/ship-testkit/tests/fuzz_corpus.rs"
+      },
+      {
+        "commits": 2,
+        "lines": 189,
+        "path": "crates/ship-testkit/tests/golden_family.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "fuzz/Cargo.toml"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "fuzz/fuzz_targets/curve_eval.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 120,
+        "path": "fuzz/fuzz_targets/glb_export.rs"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "fuzz/fuzz_targets/spec_pipeline.rs"
       },
       {
         "commits": 1,
@@ -204,9 +395,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-08T00:04:45.687Z",
+  "generatedAt": "2027-01-01T03:04:26.394Z",
   "generatedFrom": {
-    "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240"
+    "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -289,7 +480,7 @@
     }
   ],
   "parameters": {
-    "appliedChangesetLimit": 17.25,
+    "appliedChangesetLimit": 17.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -298,16 +489,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-07T09:07:14-05:00",
-    "inScopeFiles": 69,
+    "headDate": "2026-12-31T22:04:24-05:00",
+    "inScopeFiles": 71,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 10,
+    "qualifyingCommits": 11,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:07:14.000Z",
+    "since": "2026-07-05T03:04:24.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

@@ -50,11 +50,11 @@ impl StationLandmarks {
 }
 
 /// Compute station landmarks for all 9 named stations.
-pub fn compute_stations(
-    curves: &HullCurves,
-    overall_length: f64,
-) -> Vec<StationLandmarks> {
-    STATIONS.iter().map(|&u| compute_single_station(curves, u, overall_length)).collect()
+pub fn compute_stations(curves: &HullCurves, overall_length: f64) -> Vec<StationLandmarks> {
+    STATIONS
+        .iter()
+        .map(|&u| compute_single_station(curves, u, overall_length))
+        .collect()
 }
 
 /// Compute landmarks for a single station.
@@ -115,9 +115,15 @@ mod tests {
     fn all_stations_valid_landmarks() {
         let stations = make_stations();
         for s in &stations {
-            assert!(s.is_valid(),
+            assert!(
+                s.is_valid(),
                 "station u={} invalid: z_keel={}, z_beam_band={}, z_deck={}, half_beam={}",
-                s.u, s.z_keel, s.z_beam_band, s.z_deck, s.half_beam);
+                s.u,
+                s.z_keel,
+                s.z_beam_band,
+                s.z_deck,
+                s.half_beam
+            );
         }
     }
 
@@ -130,7 +136,10 @@ mod tests {
         let stern_x = stations.first().unwrap().x;
         let bow_x = stations.last().unwrap().x;
 
-        assert!((stern_x - (-l / 2.0)).abs() < 0.01, "stern x should be -L/2");
+        assert!(
+            (stern_x - (-l / 2.0)).abs() < 0.01,
+            "stern x should be -L/2"
+        );
         assert!((bow_x - (l / 2.0)).abs() < 0.01, "bow x should be +L/2");
     }
 
@@ -138,9 +147,13 @@ mod tests {
     fn deck_above_keel_everywhere() {
         let stations = make_stations();
         for s in &stations {
-            assert!(s.z_deck > s.z_keel,
+            assert!(
+                s.z_deck > s.z_keel,
                 "deck must be above keel at u={}: deck={}, keel={}",
-                s.u, s.z_deck, s.z_keel);
+                s.u,
+                s.z_deck,
+                s.z_keel
+            );
         }
     }
 
@@ -148,8 +161,11 @@ mod tests {
     fn beam_band_between_keel_and_deck() {
         let stations = make_stations();
         for s in &stations {
-            assert!(s.z_beam_band > s.z_keel && s.z_beam_band < s.z_deck,
-                "beam band must be between keel and deck at u={}", s.u);
+            assert!(
+                s.z_beam_band > s.z_keel && s.z_beam_band < s.z_deck,
+                "beam band must be between keel and deck at u={}",
+                s.u
+            );
         }
     }
 
@@ -157,9 +173,13 @@ mod tests {
     fn deck_beam_less_than_or_equal_max_beam() {
         let stations = make_stations();
         for s in &stations {
-            assert!(s.half_beam_deck <= s.half_beam + 1e-10,
+            assert!(
+                s.half_beam_deck <= s.half_beam + 1e-10,
                 "deck beam ({}) should not exceed max beam ({}) at u={}",
-                s.half_beam_deck, s.half_beam, s.u);
+                s.half_beam_deck,
+                s.half_beam,
+                s.u
+            );
         }
     }
 
@@ -173,8 +193,7 @@ mod tests {
 
             assert_eq!(stations.len(), 9, "{:?} should have 9 stations", arch);
             for s in &stations {
-                assert!(s.is_valid(),
-                    "{:?} station u={} invalid", arch, s.u);
+                assert!(s.is_valid(), "{:?} station u={} invalid", arch, s.u);
             }
         }
     }

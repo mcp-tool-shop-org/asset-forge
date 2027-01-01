@@ -58,7 +58,11 @@ pub fn export_glb(
 }
 
 fn collect_meshes(result: &HullResult) -> Vec<&MeshData> {
-    result.meshes.iter().filter(|m| m.vertex_count() > 0).collect()
+    result
+        .meshes
+        .iter()
+        .filter(|m| m.vertex_count() > 0)
+        .collect()
 }
 
 /// Build a minimal valid GLB binary from mesh data.
@@ -70,7 +74,8 @@ fn build_glb(meshes: &[&MeshData], spec: &SloopAssetSpec) -> Result<Vec<u8>, Exp
     let mut buffer_views = Vec::new();
     let mut mesh_nodes = Vec::new();
     let mut material_defs = Vec::new();
-    let mut material_map: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
+    let mut material_map: std::collections::HashMap<String, usize> =
+        std::collections::HashMap::new();
 
     let mut accessor_idx = 0usize;
     let mut bv_idx = 0usize;
@@ -254,25 +259,26 @@ fn build_glb(meshes: &[&MeshData], spec: &SloopAssetSpec) -> Result<Vec<u8>, Exp
     let mut glb = Vec::with_capacity(total_length);
 
     // Header
-    glb.extend_from_slice(b"glTF");                         // magic
-    glb.extend_from_slice(&2u32.to_le_bytes());             // version
+    glb.extend_from_slice(b"glTF"); // magic
+    glb.extend_from_slice(&2u32.to_le_bytes()); // version
     glb.extend_from_slice(&(total_length as u32).to_le_bytes()); // total length
 
     // JSON chunk
     glb.extend_from_slice(&(json_bytes.len() as u32).to_le_bytes()); // chunk length
-    glb.extend_from_slice(&0x4E4F534Au32.to_le_bytes());    // chunk type: JSON
+    glb.extend_from_slice(&0x4E4F534Au32.to_le_bytes()); // chunk type: JSON
     glb.extend_from_slice(&json_bytes);
 
     // BIN chunk
     glb.extend_from_slice(&(bin_data.len() as u32).to_le_bytes()); // chunk length
-    glb.extend_from_slice(&0x004E4942u32.to_le_bytes());    // chunk type: BIN
+    glb.extend_from_slice(&0x004E4942u32.to_le_bytes()); // chunk type: BIN
     glb.extend_from_slice(&bin_data);
 
     Ok(glb)
 }
 
 fn slug(name: &str) -> String {
-    let mut s: String = name.to_lowercase()
+    let mut s: String = name
+        .to_lowercase()
         .chars()
         .map(|c| if c.is_alphanumeric() { c } else { '-' })
         .collect();
@@ -306,10 +312,18 @@ mod tests {
 
         // GLB header check
         assert_eq!(&glb[0..4], b"glTF", "should start with glTF magic");
-        assert_eq!(u32::from_le_bytes(glb[4..8].try_into().unwrap()), 2, "version should be 2");
+        assert_eq!(
+            u32::from_le_bytes(glb[4..8].try_into().unwrap()),
+            2,
+            "version should be 2"
+        );
 
         // File should be non-trivial
-        assert!(glb.len() > 1000, "GLB should be substantial: {} bytes", glb.len());
+        assert!(
+            glb.len() > 1000,
+            "GLB should be substantial: {} bytes",
+            glb.len()
+        );
 
         // Manifest check
         assert_eq!(manifest.name, "Sloop / Classic Runner");
@@ -350,7 +364,12 @@ mod tests {
             let spec = arch.default_spec();
             let hull = generate_hull(&spec).unwrap();
             let result = export_glb(&spec, &hull);
-            assert!(result.is_ok(), "{:?} export failed: {:?}", arch, result.err());
+            assert!(
+                result.is_ok(),
+                "{:?} export failed: {:?}",
+                arch,
+                result.err()
+            );
 
             let (glb, manifest) = result.unwrap();
             assert_eq!(&glb[0..4], b"glTF", "{:?} GLB magic wrong", arch);

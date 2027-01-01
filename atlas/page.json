@@ -1,5 +1,6 @@
 {
   "authored": [
+    ".githooks/",
     ".github/",
     "root",
     "site/"
@@ -53,111 +54,31 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 8,
+      "added": 2,
       "assigned": 0,
-      "changed": 8,
+      "changed": 27,
       "moved": 0,
-      "parts": 5,
+      "parts": 7,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "fuzz now imports ship-export.",
-        "subjects": [
-          "fuzz",
-          "ship-export"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports ship-hull.",
-        "subjects": [
-          "fuzz",
-          "ship-hull"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "fuzz now imports ship-schema.",
-        "subjects": [
-          "fuzz",
-          "ship-schema"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks crates/ship-export/examples/export_all.rs.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "crates/ship-export/examples/export_all.rs"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 3 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "crates/ship-export/ is now also read by fuzz/Cargo.toml.",
-        "subjects": [
-          "crates/ship-export/",
-          "fuzz/Cargo.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "crates/ship-hull/ is now also read by fuzz/Cargo.toml.",
-        "subjects": [
-          "crates/ship-hull/",
-          "fuzz/Cargo.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "crates/ship-schema/ is now also read by fuzz/Cargo.toml.",
-        "subjects": [
-          "crates/ship-schema/",
-          "fuzz/Cargo.toml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 3 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
         "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
+        "sentence": ".githooks is a new part, drawn from `.githooks/**`.",
         "subjects": [
-          "fuzz"
+          ".githooks"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "8 files added and 8 changed content, across 5 parts.",
+        "sentence": "2 files added and 27 changed content, across 7 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "e3579146a81b40a16b0641cf77fc129761a2af4d",
-      "generatedAt": "2026-12-05T18:15:20.922Z"
+      "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240",
+      "generatedAt": "2026-12-08T00:04:45.687Z"
     },
     "unchanged": false
   },
@@ -166,9 +87,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240",
+  "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
+  "derived": "9 parts, mostly Rust (36 files), CSS (2), TypeScript (2), Astro (1) and JavaScript (1). Work enters through 6 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
   "doors": [
     {
       "checks": [
@@ -456,13 +377,14 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T00:04:45.687Z",
+  "generatedAt": "2027-01-01T03:04:26.394Z",
   "limits": [
     "1 write goes to places this repository does not track, so it is not listed as generated.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
+    ".githooks": ".githooks",
     ".github": ".github",
     "fuzz": "fuzz",
     "root": "the repository root",
@@ -472,7 +394,7 @@
     "ship-testkit": "ship-testkit",
     "site": "the site"
   },
-  "parts": 8,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/asset-forge",
   "sequences": [],

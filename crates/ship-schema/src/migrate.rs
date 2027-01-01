@@ -135,12 +135,21 @@ mod tests {
             assert_eq!(migrated.version, 2);
 
             // New fields should be populated
-            assert!(migrated.deck.cabin_width_ratio > 0.0,
-                "{:?}: cabin_width_ratio not set", arch);
-            assert!(migrated.deck.rail_thickness > 0.0,
-                "{:?}: rail_thickness not set", arch);
-            assert!(migrated.rig.mast_diameter > 0.0,
-                "{:?}: mast_diameter not set", arch);
+            assert!(
+                migrated.deck.cabin_width_ratio > 0.0,
+                "{:?}: cabin_width_ratio not set",
+                arch
+            );
+            assert!(
+                migrated.deck.rail_thickness > 0.0,
+                "{:?}: rail_thickness not set",
+                arch
+            );
+            assert!(
+                migrated.rig.mast_diameter > 0.0,
+                "{:?}: mast_diameter not set",
+                arch
+            );
         }
     }
 
@@ -169,7 +178,13 @@ mod tests {
         let spec: SloopAssetSpec = serde_json::from_str(v1_json).unwrap();
         assert_eq!(spec.version, 1);
         // New fields should have serde defaults
-        assert!(spec.deck.cabin_width_ratio > 0.0, "serde default should provide cabin_width_ratio");
-        assert!(spec.rig.mast_diameter > 0.0, "serde default should provide mast_diameter");
+        assert!(
+            spec.deck.cabin_width_ratio > 0.0,
+            "serde default should provide cabin_width_ratio"
+        );
+        assert!(
+            spec.rig.mast_diameter > 0.0,
+            "serde default should provide mast_diameter"
+        );
     }
 }

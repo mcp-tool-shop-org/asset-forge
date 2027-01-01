@@ -21,7 +21,8 @@ pub struct SectionProfile {
 impl SectionProfile {
     /// Mirror to get port-side points (negate y, reverse order, skip keel which is shared).
     pub fn port_side(&self) -> Vec<SectionPoint> {
-        self.points.iter()
+        self.points
+            .iter()
             .rev()
             .skip(1) // skip the deck point (will be its own mirror)
             .map(|p| SectionPoint { y: -p.y, z: p.z })
@@ -65,10 +66,7 @@ impl Default for SectionConfig {
 ///
 /// Lower hull (keel to beam band): superellipse-ish easing.
 /// Upper hull (beam band to deck): smooth topside taper.
-pub fn sample_section(
-    landmarks: &StationLandmarks,
-    config: &SectionConfig,
-) -> SectionProfile {
+pub fn sample_section(landmarks: &StationLandmarks, config: &SectionConfig) -> SectionProfile {
     let n = config.half_section_samples.max(4);
 
     // Split samples: ~60% lower hull, ~40% upper hull
@@ -102,7 +100,10 @@ pub fn sample_section(
         points.push(SectionPoint { y, z });
     }
 
-    SectionProfile { u: landmarks.u, points }
+    SectionProfile {
+        u: landmarks.u,
+        points,
+    }
 }
 
 /// Lower hull curve: controls how quickly beam fills out from keel.
@@ -165,7 +166,10 @@ mod tests {
             spec.hull.fullness,
             spec.style.edge_chunkiness,
         );
-        stations.iter().map(|s| sample_section(s, &config)).collect()
+        stations
+            .iter()
+            .map(|s| sample_section(s, &config))
+            .collect()
     }
 
     #[test]
@@ -174,7 +178,11 @@ mod tests {
         for section in &sections {
             let n = section.points.len();
             assert!(n >= 4, "section at u={} has too few points: {n}", section.u);
-            assert!(n <= 30, "section at u={} has too many points: {n}", section.u);
+            assert!(
+                n <= 30,
+                "section at u={} has too many points: {n}",
+                section.u
+            );
         }
     }
 
@@ -183,9 +191,13 @@ mod tests {
         let sections = make_classic_sections();
         for section in &sections {
             for w in section.points.windows(2) {
-                assert!(w[1].z >= w[0].z - 1e-10,
+                assert!(
+                    w[1].z >= w[0].z - 1e-10,
                     "z should increase from keel to deck at u={}: {} -> {}",
-                    section.u, w[0].z, w[1].z);
+                    section.u,
+                    w[0].z,
+                    w[1].z
+                );
             }
         }
     }
@@ -195,8 +207,12 @@ mod tests {
         let sections = make_classic_sections();
         for section in &sections {
             for p in &section.points {
-                assert!(p.y >= -1e-10,
-                    "starboard y should be non-negative at u={}: y={}", section.u, p.y);
+                assert!(
+                    p.y >= -1e-10,
+                    "starboard y should be non-negative at u={}: y={}",
+                    section.u,
+                    p.y
+                );
             }
         }
     }
@@ -206,8 +222,12 @@ mod tests {
         let sections = make_classic_sections();
         for section in &sections {
             let keel = &section.points[0];
-            assert!(keel.y < 0.1,
-                "keel should be narrow at u={}: y={}", section.u, keel.y);
+            assert!(
+                keel.y < 0.1,
+                "keel should be narrow at u={}: y={}",
+                section.u,
+                keel.y
+            );
         }
     }
 
@@ -225,10 +245,14 @@ mod tests {
         for (i, pp) in port.iter().enumerate() {
             let si = starboard.len() - 2 - i; // reverse index, skip deck
             let sp = &starboard[si];
-            assert!((pp.z - sp.z).abs() < 1e-10,
-                "port z should match starboard z");
-            assert!((pp.y + sp.y).abs() < 1e-10,
-                "port y should negate starboard y");
+            assert!(
+                (pp.z - sp.z).abs() < 1e-10,
+                "port z should match starboard z"
+            );
+            assert!(
+                (pp.y + sp.y).abs() < 1e-10,
+                "port y should negate starboard y"
+            );
         }
     }
 
@@ -240,9 +264,13 @@ mod tests {
             // (no sudden dip back inward before beam band)
             let lower_count = (section.points.len() as f64 * 0.6).round() as usize;
             for w in section.points[..lower_count.min(section.points.len())].windows(2) {
-                assert!(w[1].y >= w[0].y - 1e-10,
+                assert!(
+                    w[1].y >= w[0].y - 1e-10,
                     "lower hull y should increase at u={}: {} -> {}",
-                    section.u, w[0].y, w[1].y);
+                    section.u,
+                    w[0].y,
+                    w[1].y
+                );
             }
         }
     }
@@ -272,14 +300,23 @@ mod tests {
                 let section = sample_section(station, &config);
                 // No NaN/Inf
                 for p in &section.points {
-                    assert!(p.y.is_finite() && p.z.is_finite(),
+                    assert!(
+                        p.y.is_finite() && p.z.is_finite(),
                         "{:?} section at u={} has non-finite point: y={}, z={}",
-                        arch, station.u, p.y, p.z);
+                        arch,
+                        station.u,
+                        p.y,
+                        p.z
+                    );
                 }
                 // Z monotonic
                 for w in section.points.windows(2) {
-                    assert!(w[1].z >= w[0].z - 1e-10,
-                        "{:?} section z not monotonic at u={}", arch, station.u);
+                    assert!(
+                        w[1].z >= w[0].z - 1e-10,
+                        "{:?} section z not monotonic at u={}",
+                        arch,
+                        station.u
+                    );
                 }
             }
         }

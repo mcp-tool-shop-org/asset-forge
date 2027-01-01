@@ -99,10 +99,7 @@ pub fn compute_rig_anchors(
 }
 
 /// Generate mast cylinder mesh.
-pub fn generate_mast(
-    anchors: &RigAnchors,
-    rig: &RigSpec,
-) -> MeshData {
+pub fn generate_mast(anchors: &RigAnchors, rig: &RigSpec) -> MeshData {
     generate_cylinder(
         &anchors.mast_base,
         &anchors.mast_top,
@@ -113,10 +110,7 @@ pub fn generate_mast(
 }
 
 /// Generate bowsprit cylinder mesh.
-pub fn generate_bowsprit(
-    anchors: &RigAnchors,
-    rig: &RigSpec,
-) -> MeshData {
+pub fn generate_bowsprit(anchors: &RigAnchors, rig: &RigSpec) -> MeshData {
     let bowsprit_radius = rig.mast_diameter * 0.5; // thinner than mast
     generate_cylinder(
         &anchors.bowsprit_base,
@@ -128,10 +122,7 @@ pub fn generate_bowsprit(
 }
 
 /// Generate boom cylinder mesh.
-pub fn generate_boom(
-    anchors: &RigAnchors,
-    rig: &RigSpec,
-) -> MeshData {
+pub fn generate_boom(anchors: &RigAnchors, rig: &RigSpec) -> MeshData {
     let boom_radius = rig.mast_diameter * 0.4;
     generate_cylinder(
         &anchors.boom_pivot,
@@ -143,10 +134,7 @@ pub fn generate_boom(
 }
 
 /// Generate gaff cylinder mesh.
-pub fn generate_gaff(
-    anchors: &RigAnchors,
-    rig: &RigSpec,
-) -> MeshData {
+pub fn generate_gaff(anchors: &RigAnchors, rig: &RigSpec) -> MeshData {
     let gaff_radius = rig.mast_diameter * 0.35;
     generate_cylinder(
         &anchors.gaff_throat,
@@ -194,7 +182,8 @@ pub fn generate_rigging(
         // Starboard shroud
         let s_top = [mast_x + offset_x * 0.1, 0.02, shroud_top_z];
         let s_bottom = [mast_x + offset_x, half_beam * 0.95, deck_z];
-        let starboard = generate_cylinder(&s_top, &s_bottom, line_radius, sides, MeshGroup::Rigging);
+        let starboard =
+            generate_cylinder(&s_top, &s_bottom, line_radius, sides, MeshGroup::Rigging);
         append_mesh(&mut mesh, &starboard);
 
         // Port shroud
@@ -239,7 +228,11 @@ fn generate_cylinder(
     };
     let right = cross(&dir, &up);
     let right_len = (right[0] * right[0] + right[1] * right[1] + right[2] * right[2]).sqrt();
-    let right = [right[0] / right_len, right[1] / right_len, right[2] / right_len];
+    let right = [
+        right[0] / right_len,
+        right[1] / right_len,
+        right[2] / right_len,
+    ];
     let up = cross(&right, &dir);
 
     // Generate vertices: two rings
@@ -271,8 +264,12 @@ fn generate_cylinder(
         let c = (sides + next) as u32;
         let d = (sides + i) as u32;
 
-        mesh.indices.push(a); mesh.indices.push(b); mesh.indices.push(c);
-        mesh.indices.push(a); mesh.indices.push(c); mesh.indices.push(d);
+        mesh.indices.push(a);
+        mesh.indices.push(b);
+        mesh.indices.push(c);
+        mesh.indices.push(a);
+        mesh.indices.push(c);
+        mesh.indices.push(d);
     }
 
     mesh
@@ -304,7 +301,11 @@ mod tests {
     use ship_schema::spec::SloopVariantArchetype;
     use ship_schema::style::StyleEnforcer;
 
-    fn make_anchors() -> (RigAnchors, ship_schema::spec::SloopAssetSpec, Vec<StationLandmarks>) {
+    fn make_anchors() -> (
+        RigAnchors,
+        ship_schema::spec::SloopAssetSpec,
+        Vec<StationLandmarks>,
+    ) {
         let spec = classic_runner();
         let enforcer = StyleEnforcer::new(&spec.style);
         let curves = HullCurves::from_spec(&spec.dimensions, &spec.hull, &enforcer).unwrap();
@@ -316,42 +317,61 @@ mod tests {
     #[test]
     fn mast_base_on_centerline() {
         let (anchors, _, _) = make_anchors();
-        assert!((anchors.mast_base[1]).abs() < 1e-10, "mast base should be on centerline (y=0)");
+        assert!(
+            (anchors.mast_base[1]).abs() < 1e-10,
+            "mast base should be on centerline (y=0)"
+        );
     }
 
     #[test]
     fn mast_top_above_base() {
         let (anchors, _, _) = make_anchors();
-        assert!(anchors.mast_top[2] > anchors.mast_base[2] + 5.0,
-            "mast top should be well above base");
+        assert!(
+            anchors.mast_top[2] > anchors.mast_base[2] + 5.0,
+            "mast top should be well above base"
+        );
     }
 
     #[test]
     fn bowsprit_points_forward() {
         let (anchors, _, _) = make_anchors();
-        assert!(anchors.bowsprit_tip[0] > anchors.bowsprit_base[0],
-            "bowsprit tip should be forward (+x) of base");
+        assert!(
+            anchors.bowsprit_tip[0] > anchors.bowsprit_base[0],
+            "bowsprit tip should be forward (+x) of base"
+        );
     }
 
     #[test]
     fn boom_extends_aft() {
         let (anchors, _, _) = make_anchors();
-        assert!(anchors.boom_tip[0] < anchors.boom_pivot[0],
-            "boom should extend aft (-x) from pivot");
+        assert!(
+            anchors.boom_tip[0] < anchors.boom_pivot[0],
+            "boom should extend aft (-x) from pivot"
+        );
     }
 
     #[test]
     fn gaff_extends_aft_and_upward() {
         let (anchors, _, _) = make_anchors();
-        assert!(anchors.gaff_peak[0] < anchors.gaff_throat[0], "gaff should extend aft");
-        assert!(anchors.gaff_peak[2] > anchors.gaff_throat[2], "gaff should extend upward");
+        assert!(
+            anchors.gaff_peak[0] < anchors.gaff_throat[0],
+            "gaff should extend aft"
+        );
+        assert!(
+            anchors.gaff_peak[2] > anchors.gaff_throat[2],
+            "gaff should extend upward"
+        );
     }
 
     #[test]
     fn mast_mesh_has_geometry() {
         let (anchors, spec, _) = make_anchors();
         let mesh = generate_mast(&anchors, &spec.rig);
-        assert!(mesh.vertex_count() >= 16, "mast should have vertices: {}", mesh.vertex_count());
+        assert!(
+            mesh.vertex_count() >= 16,
+            "mast should have vertices: {}",
+            mesh.vertex_count()
+        );
         assert!(!mesh.has_invalid_positions(), "no NaN/Inf");
     }
 
@@ -377,8 +397,18 @@ mod tests {
     #[test]
     fn rigging_has_geometry() {
         let (anchors, spec, stations) = make_anchors();
-        let mesh = generate_rigging(&anchors, &spec.rig, &stations, &spec.dimensions, spec.deck.mast_offset);
-        assert!(mesh.vertex_count() > 20, "rigging should have vertices: {}", mesh.vertex_count());
+        let mesh = generate_rigging(
+            &anchors,
+            &spec.rig,
+            &stations,
+            &spec.dimensions,
+            spec.deck.mast_offset,
+        );
+        assert!(
+            mesh.vertex_count() > 20,
+            "rigging should have vertices: {}",
+            mesh.vertex_count()
+        );
         assert!(!mesh.has_invalid_positions());
     }
 
@@ -392,27 +422,62 @@ mod tests {
             let anchors = compute_rig_anchors(&spec.rig, &spec.deck, &spec.dimensions, &stations);
 
             // All anchor points should be finite
-            for p in &[anchors.mast_base, anchors.mast_top, anchors.boom_pivot, anchors.boom_tip,
-                       anchors.gaff_throat, anchors.gaff_peak, anchors.bowsprit_base, anchors.bowsprit_tip] {
-                assert!(p.iter().all(|v| v.is_finite()), "{:?} has non-finite anchor", arch);
+            for p in &[
+                anchors.mast_base,
+                anchors.mast_top,
+                anchors.boom_pivot,
+                anchors.boom_tip,
+                anchors.gaff_throat,
+                anchors.gaff_peak,
+                anchors.bowsprit_base,
+                anchors.bowsprit_tip,
+            ] {
+                assert!(
+                    p.iter().all(|v| v.is_finite()),
+                    "{:?} has non-finite anchor",
+                    arch
+                );
             }
 
             // Mast on centerline
-            assert!((anchors.mast_base[1]).abs() < 1e-10, "{:?} mast off centerline", arch);
+            assert!(
+                (anchors.mast_base[1]).abs() < 1e-10,
+                "{:?} mast off centerline",
+                arch
+            );
 
             // All meshes valid
             let mast = generate_mast(&anchors, &spec.rig);
             let bowsprit = generate_bowsprit(&anchors, &spec.rig);
             let boom = generate_boom(&anchors, &spec.rig);
             let gaff = generate_gaff(&anchors, &spec.rig);
-            let rigging = generate_rigging(&anchors, &spec.rig, &stations, &spec.dimensions, spec.deck.mast_offset);
+            let rigging = generate_rigging(
+                &anchors,
+                &spec.rig,
+                &stations,
+                &spec.dimensions,
+                spec.deck.mast_offset,
+            );
 
-            for (name, mesh) in [("mast", &mast), ("bowsprit", &bowsprit), ("boom", &boom),
-                                  ("gaff", &gaff), ("rigging", &rigging)] {
-                assert!(!mesh.has_invalid_positions(),
-                    "{:?} {} has invalid positions", arch, name);
-                assert!(mesh.vertex_count() > 0,
-                    "{:?} {} has no vertices", arch, name);
+            for (name, mesh) in [
+                ("mast", &mast),
+                ("bowsprit", &bowsprit),
+                ("boom", &boom),
+                ("gaff", &gaff),
+                ("rigging", &rigging),
+            ] {
+                assert!(
+                    !mesh.has_invalid_positions(),
+                    "{:?} {} has invalid positions",
+                    arch,
+                    name
+                );
+                assert!(
+                    mesh.vertex_count() > 0,
+                    "{:?} {} has no vertices",
+                    arch,
+                    name
+                );
             }
         }
     }

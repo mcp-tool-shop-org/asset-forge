@@ -1,5 +1,5 @@
-use ship_hull::generate::generate_hull;
 use ship_export::export_glb;
+use ship_hull::generate::generate_hull;
 use ship_schema::spec::SloopVariantArchetype;
 use std::fs;
 use std::path::Path;
@@ -13,7 +13,9 @@ fn main() {
         let hull = generate_hull(&spec).expect("hull generation failed");
         let (glb, manifest) = export_glb(&spec, &hull).expect("export failed");
 
-        let slug = spec.name.to_lowercase()
+        let slug = spec
+            .name
+            .to_lowercase()
             .replace(|c: char| !c.is_alphanumeric(), "-")
             .replace("--", "-")
             .trim_matches('-')

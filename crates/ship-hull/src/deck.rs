@@ -16,12 +16,15 @@ pub struct DeckRimPoint {
 /// Extract deck rim points from hull stations.
 /// The deck rim is the top boundary where port/starboard deck edges meet the hull.
 pub fn extract_deck_rim(stations: &[StationLandmarks]) -> Vec<DeckRimPoint> {
-    stations.iter().map(|s| DeckRimPoint {
-        x: s.x,
-        y_port: -s.half_beam_deck,
-        y_starboard: s.half_beam_deck,
-        z: s.z_deck,
-    }).collect()
+    stations
+        .iter()
+        .map(|s| DeckRimPoint {
+            x: s.x,
+            y_port: -s.half_beam_deck,
+            y_starboard: s.half_beam_deck,
+            z: s.z_deck,
+        })
+        .collect()
 }
 
 /// Generate the deck surface mesh from deck rim points.
@@ -100,8 +103,12 @@ impl PlacementBands {
     /// Find the deck width (full beam at deck level) at a given u position
     /// by interpolating between stations.
     pub fn deck_width_at_u(u: f64, stations: &[StationLandmarks]) -> f64 {
-        if stations.is_empty() { return 0.0; }
-        if stations.len() == 1 { return stations[0].half_beam_deck * 2.0; }
+        if stations.is_empty() {
+            return 0.0;
+        }
+        if stations.len() == 1 {
+            return stations[0].half_beam_deck * 2.0;
+        }
 
         // Find bracketing stations
         for i in 0..stations.len() - 1 {
@@ -120,8 +127,12 @@ impl PlacementBands {
 
     /// Find the deck z-height at a given u position by interpolating between stations.
     pub fn deck_z_at_u(u: f64, stations: &[StationLandmarks]) -> f64 {
-        if stations.is_empty() { return 0.0; }
-        if stations.len() == 1 { return stations[0].z_deck; }
+        if stations.is_empty() {
+            return 0.0;
+        }
+        if stations.len() == 1 {
+            return stations[0].z_deck;
+        }
 
         for i in 0..stations.len() - 1 {
             if u <= stations[i + 1].u {
@@ -175,16 +186,28 @@ mod tests {
         let rim = extract_deck_rim(&stations);
 
         for p in &rim {
-            assert!((p.y_port + p.y_starboard).abs() < 1e-10,
-                "port ({}) and starboard ({}) should be symmetric", p.y_port, p.y_starboard);
+            assert!(
+                (p.y_port + p.y_starboard).abs() < 1e-10,
+                "port ({}) and starboard ({}) should be symmetric",
+                p.y_port,
+                p.y_starboard
+            );
         }
     }
 
     #[test]
     fn deck_mesh_has_geometry() {
         let (mesh, _) = make_deck_mesh();
-        assert!(mesh.vertex_count() > 20, "deck should have vertices: {}", mesh.vertex_count());
-        assert!(mesh.triangle_count() > 10, "deck should have triangles: {}", mesh.triangle_count());
+        assert!(
+            mesh.vertex_count() > 20,
+            "deck should have vertices: {}",
+            mesh.vertex_count()
+        );
+        assert!(
+            mesh.triangle_count() > 10,
+            "deck should have triangles: {}",
+            mesh.triangle_count()
+        );
     }
 
     #[test]
@@ -219,7 +242,10 @@ mod tests {
         let stern_width = PlacementBands::deck_width_at_u(0.05, &stations);
 
         assert!(mid_width > bow_width, "midship should be wider than bow");
-        assert!(mid_width > stern_width, "midship should be wider than stern");
+        assert!(
+            mid_width > stern_width,
+            "midship should be wider than stern"
+        );
         assert!(mid_width > 1.0, "midship deck should be > 1m wide");
     }
 
@@ -233,8 +259,16 @@ mod tests {
             let rim = extract_deck_rim(&stations);
             let mesh = generate_deck_surface(&rim, &spec.deck, &spec.dimensions, &enforcer);
 
-            assert!(mesh.vertex_count() > 10, "{:?}: deck too few vertices", arch);
-            assert!(!mesh.has_invalid_positions(), "{:?}: invalid deck positions", arch);
+            assert!(
+                mesh.vertex_count() > 10,
+                "{:?}: deck too few vertices",
+                arch
+            );
+            assert!(
+                !mesh.has_invalid_positions(),
+                "{:?}: invalid deck positions",
+                arch
+            );
         }
     }
 }

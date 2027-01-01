@@ -18,7 +18,9 @@ pub fn material_for_group(group: &MeshGroup) -> &'static str {
         MeshGroup::Cabin => MAT_DECK_WOOD,
         MeshGroup::Hatches => MAT_TRIM_METAL,
         MeshGroup::Helm => MAT_DECK_WOOD,
-        MeshGroup::MastMain | MeshGroup::Bowsprit | MeshGroup::Boom | MeshGroup::Gaff => MAT_TRIM_METAL,
+        MeshGroup::MastMain | MeshGroup::Bowsprit | MeshGroup::Boom | MeshGroup::Gaff => {
+            MAT_TRIM_METAL
+        }
         MeshGroup::Rigging => MAT_TRIM_METAL,
         MeshGroup::SailMain | MeshGroup::SailJib => MAT_SAIL_CLOTH,
         MeshGroup::Anchor => MAT_TRIM_METAL,

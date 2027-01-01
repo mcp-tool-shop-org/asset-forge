@@ -9,11 +9,34 @@
       "externals": 0,
       "files": [
         {
+          "hash": "25716ed41c75f802e7d2bb7151d8c337483f744c47661f6c775e37ed443696f8",
+          "path": ".githooks/pre-commit"
+        }
+      ],
+      "globs": [
+        ".githooks/**"
+      ],
+      "importConfidence": "full",
+      "name": ".githooks",
+      "origin": "authored",
+      "role": "config",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
           "hash": "0bf533ea4a66bf56ebf4dd850d3caf1222dafc5427b9a366d929b036de321d89",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "ed38272789587ba66d3fb2f9bb7e88c4e01061765066051c9c1862b6fcff622e",
+          "hash": "813abbc25e6cb561062f152200bb4f8cd0052d5a01b581eea8e2e87e875383a0",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -99,6 +122,10 @@
       "externals": 0,
       "files": [
         {
+          "hash": "6fda4653ef71808abc2eb5e88b7cf1ec9912e800d3bad13d3b4f46abc8d6f7ea",
+          "path": ".gitattributes"
+        },
+        {
           "hash": "6c7f9c771215c3fa3a70ca5cf63f2c85d6d3a241c2b5df1556eed960961f7bf1",
           "path": ".gitignore"
         },
@@ -123,7 +150,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "f42aca1e2578acf7f928a367761af0a449bd57397c07d7fdeb04d5cb8bef6d5b",
+          "hash": "1768ca840dedac98243db40f89dc969ad7baea52e982f7064208c171b4b817a5",
           "path": "README.md"
         },
         {
@@ -158,7 +185,7 @@
         {
           "entry": "main",
           "entryRule": 1,
-          "hash": "b7fea578da4c20f494b2ad2799edbd01a450d2c75de90b2593408c770a0e9827",
+          "hash": "d00ff4e85a79c14a1c1331ade56d0a66ecc0059ef4b4907506ecda69d803dcd1",
           "importsFiles": [
             "crates/ship-export/src/lib.rs",
             "crates/ship-hull/src/generate.rs",
@@ -188,7 +215,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 53,
+                      "line": 57,
                       "name": "new",
                       "receiver": "StyleEnforcer",
                       "target": {
@@ -197,7 +224,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 56,
+                      "line": 60,
                       "name": "from_spec",
                       "receiver": "HullCurves",
                       "target": {
@@ -206,7 +233,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 58,
+                      "line": 62,
                       "name": "compute_stations",
                       "target": {
                         "file": "crates/ship-hull/src/station.rs"
@@ -214,7 +241,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 59,
+                      "line": 63,
                       "name": "config_from_style",
                       "target": {
                         "file": "crates/ship-hull/src/section.rs"
@@ -222,7 +249,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 65,
+                      "line": 70,
                       "name": "sample_section",
                       "target": {
                         "file": "crates/ship-hull/src/section.rs"
@@ -230,7 +257,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 68,
+                      "line": 73,
                       "name": "loft_hull",
                       "target": {
                         "file": "crates/ship-hull/src/loft.rs"
@@ -238,7 +265,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 69,
+                      "line": 74,
                       "name": "bow_cap",
                       "target": {
                         "file": "crates/ship-hull/src/caps.rs"
@@ -246,7 +273,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 70,
+                      "line": 79,
                       "name": "stern_cap",
                       "target": {
                         "file": "crates/ship-hull/src/caps.rs"
@@ -254,7 +281,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 73,
+                      "line": 82,
                       "name": "extract_deck_rim",
                       "target": {
                         "file": "crates/ship-hull/src/deck.rs"
@@ -262,7 +289,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 74,
+                      "line": 83,
                       "name": "generate_deck_surface",
                       "target": {
                         "file": "crates/ship-hull/src/deck.rs"
@@ -270,7 +297,7 @@
                       "via": "generate_ship"
                     },
                     {
-                      "line": 75,
+                      "line": 84,
                       "name": "generate_rail",
                       "target": {
                         "file": "crates/ship-hull/src/rail.rs"
@@ -311,7 +338,7 @@
               "line": 17
             }
           ],
-          "hash": "267e39cf1b5b8c217fdac3a64c93c3f0d81deb2d296ca0c31fc4134710e0974a",
+          "hash": "75252214796607223959cf0025edcf53704141c2289a0e2fec1658999cb9cc05",
           "importOrder": [
             "crates/ship-hull/src/generate.rs",
             "crates/ship-hull/src/mesh.rs",
@@ -336,7 +363,7 @@
             "material_for_group",
             "resolve_material_color"
           ],
-          "hash": "c827fec18ad2f529cadb0776f63807444343ff5afeb1ec514a61f22c276d7dbb",
+          "hash": "234db0cd19b18360bf6aaf39642c35d02b414d027f05b3bfa62a2c2a7685a18d",
           "importsFiles": [
             "crates/ship-hull/src/mesh.rs",
             "crates/ship-schema/src/spec.rs"
@@ -389,7 +416,7 @@
             "bow_cap",
             "stern_cap"
           ],
-          "hash": "7b4eccc834803536916f1f354ff688a9e58d62846e0df5e28a382f78f54541f4",
+          "hash": "ce7ef40a71b0cb904b4a0a7adc1bd40c473cb2627ba1d8399990f3b1d693b83c",
           "importOrder": [
             "crates/ship-hull/src/mesh.rs",
             "crates/ship-hull/src/section.rs",
@@ -414,20 +441,20 @@
             {
               "in": "new",
               "kind": "err",
-              "line": 51
-            },
-            {
-              "in": "new",
-              "kind": "err",
-              "line": 56
+              "line": 54
             },
             {
               "in": "new",
               "kind": "err",
               "line": 59
+            },
+            {
+              "in": "new",
+              "kind": "err",
+              "line": 62
             }
           ],
-          "hash": "61a090e0ba473510f2547c7b08a1337c1ef3e795901260ee35223d0c8f03f1e3",
+          "hash": "12b57279200b15411213b016d95bf46b68d45b999eb8a4805227aaacc06bb65a",
           "path": "crates/ship-hull/src/curves.rs",
           "testsInside": true
         },
@@ -436,7 +463,7 @@
             "extract_deck_rim",
             "generate_deck_surface"
           ],
-          "hash": "eda08ef559bb0d357399d73f9f92cfc57f0350dacd5a3c93c72113e38e84f437",
+          "hash": "924bda47429e5f93273fbe859f9da45943e2780c048fa2a53ada21885d0161c2",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/style.rs",
@@ -470,7 +497,7 @@
               "line": 48
             }
           ],
-          "hash": "e2de23662cef15f31360e8142a942f8b48c2e540cd78df0b07362554e2237819",
+          "hash": "3767c6f1c4d2a686d61aeac96bca4ffdde9b169721088f8cd216fc08650d1f88",
           "importsFiles": [
             "crates/ship-hull/src/caps.rs",
             "crates/ship-hull/src/deck.rs",
@@ -501,7 +528,7 @@
                   }
                 },
                 {
-                  "line": 53,
+                  "line": 57,
                   "name": "new",
                   "receiver": "StyleEnforcer",
                   "target": {
@@ -509,7 +536,7 @@
                   }
                 },
                 {
-                  "line": 56,
+                  "line": 60,
                   "name": "from_spec",
                   "receiver": "HullCurves",
                   "target": {
@@ -517,147 +544,147 @@
                   }
                 },
                 {
-                  "line": 58,
+                  "line": 62,
                   "name": "compute_stations",
                   "target": {
                     "file": "crates/ship-hull/src/station.rs"
                   }
                 },
                 {
-                  "line": 59,
+                  "line": 63,
                   "name": "config_from_style",
                   "target": {
                     "file": "crates/ship-hull/src/section.rs"
                   }
                 },
                 {
-                  "line": 65,
+                  "line": 70,
                   "name": "sample_section",
                   "target": {
                     "file": "crates/ship-hull/src/section.rs"
                   }
                 },
                 {
-                  "line": 68,
+                  "line": 73,
                   "name": "loft_hull",
                   "target": {
                     "file": "crates/ship-hull/src/loft.rs"
                   }
                 },
                 {
-                  "line": 69,
+                  "line": 74,
                   "name": "bow_cap",
                   "target": {
                     "file": "crates/ship-hull/src/caps.rs"
                   }
                 },
                 {
-                  "line": 70,
+                  "line": 79,
                   "name": "stern_cap",
                   "target": {
                     "file": "crates/ship-hull/src/caps.rs"
                   }
                 },
                 {
-                  "line": 73,
+                  "line": 82,
                   "name": "extract_deck_rim",
                   "target": {
                     "file": "crates/ship-hull/src/deck.rs"
                   }
                 },
                 {
-                  "line": 74,
+                  "line": 83,
                   "name": "generate_deck_surface",
                   "target": {
                     "file": "crates/ship-hull/src/deck.rs"
                   }
                 },
                 {
-                  "line": 75,
+                  "line": 84,
                   "name": "generate_rail",
                   "target": {
                     "file": "crates/ship-hull/src/rail.rs"
                   }
                 },
                 {
-                  "line": 76,
+                  "line": 85,
                   "name": "generate_quarterdeck",
                   "target": {
                     "file": "crates/ship-hull/src/rail.rs"
                   }
                 },
                 {
-                  "line": 81,
+                  "line": 93,
                   "name": "generate_cabin",
                   "target": {
                     "file": "crates/ship-hull/src/superstructure.rs"
                   }
                 },
                 {
-                  "line": 82,
+                  "line": 94,
                   "name": "generate_hatches",
                   "target": {
                     "file": "crates/ship-hull/src/superstructure.rs"
                   }
                 },
                 {
-                  "line": 83,
+                  "line": 95,
                   "name": "generate_helm",
                   "target": {
                     "file": "crates/ship-hull/src/superstructure.rs"
                   }
                 },
                 {
-                  "line": 88,
+                  "line": 103,
                   "name": "compute_rig_anchors",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
                   }
                 },
                 {
-                  "line": 89,
+                  "line": 104,
                   "name": "generate_mast",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
                   }
                 },
                 {
-                  "line": 90,
+                  "line": 105,
                   "name": "generate_bowsprit",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
                   }
                 },
                 {
-                  "line": 91,
+                  "line": 106,
                   "name": "generate_boom",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
                   }
                 },
                 {
-                  "line": 92,
+                  "line": 107,
                   "name": "generate_gaff",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
                   }
                 },
                 {
-                  "line": 93,
+                  "line": 108,
                   "name": "generate_rigging",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
                   }
                 },
                 {
-                  "line": 98,
+                  "line": 117,
                   "name": "compute_sail_anchors",
                   "target": {
                     "file": "crates/ship-hull/src/sails.rs"
                   }
                 },
                 {
-                  "line": 99,
+                  "line": 118,
                   "name": "generate_mainsail",
                   "target": {
                     "file": "crates/ship-hull/src/sails.rs"
@@ -681,7 +708,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 53,
+                  "line": 57,
                   "name": "new",
                   "receiver": "StyleEnforcer",
                   "target": {
@@ -690,7 +717,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 56,
+                  "line": 60,
                   "name": "from_spec",
                   "receiver": "HullCurves",
                   "target": {
@@ -699,7 +726,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 58,
+                  "line": 62,
                   "name": "compute_stations",
                   "target": {
                     "file": "crates/ship-hull/src/station.rs"
@@ -707,7 +734,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 59,
+                  "line": 63,
                   "name": "config_from_style",
                   "target": {
                     "file": "crates/ship-hull/src/section.rs"
@@ -715,7 +742,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 65,
+                  "line": 70,
                   "name": "sample_section",
                   "target": {
                     "file": "crates/ship-hull/src/section.rs"
@@ -723,7 +750,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 68,
+                  "line": 73,
                   "name": "loft_hull",
                   "target": {
                     "file": "crates/ship-hull/src/loft.rs"
@@ -731,7 +758,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 69,
+                  "line": 74,
                   "name": "bow_cap",
                   "target": {
                     "file": "crates/ship-hull/src/caps.rs"
@@ -739,7 +766,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 70,
+                  "line": 79,
                   "name": "stern_cap",
                   "target": {
                     "file": "crates/ship-hull/src/caps.rs"
@@ -747,7 +774,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 73,
+                  "line": 82,
                   "name": "extract_deck_rim",
                   "target": {
                     "file": "crates/ship-hull/src/deck.rs"
@@ -755,7 +782,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 74,
+                  "line": 83,
                   "name": "generate_deck_surface",
                   "target": {
                     "file": "crates/ship-hull/src/deck.rs"
@@ -763,7 +790,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 75,
+                  "line": 84,
                   "name": "generate_rail",
                   "target": {
                     "file": "crates/ship-hull/src/rail.rs"
@@ -771,7 +798,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 76,
+                  "line": 85,
                   "name": "generate_quarterdeck",
                   "target": {
                     "file": "crates/ship-hull/src/rail.rs"
@@ -779,7 +806,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 81,
+                  "line": 93,
                   "name": "generate_cabin",
                   "target": {
                     "file": "crates/ship-hull/src/superstructure.rs"
@@ -787,7 +814,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 82,
+                  "line": 94,
                   "name": "generate_hatches",
                   "target": {
                     "file": "crates/ship-hull/src/superstructure.rs"
@@ -795,7 +822,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 83,
+                  "line": 95,
                   "name": "generate_helm",
                   "target": {
                     "file": "crates/ship-hull/src/superstructure.rs"
@@ -803,7 +830,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 88,
+                  "line": 103,
                   "name": "compute_rig_anchors",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
@@ -811,7 +838,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 89,
+                  "line": 104,
                   "name": "generate_mast",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
@@ -819,7 +846,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 90,
+                  "line": 105,
                   "name": "generate_bowsprit",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
@@ -827,7 +854,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 91,
+                  "line": 106,
                   "name": "generate_boom",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
@@ -835,7 +862,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 92,
+                  "line": 107,
                   "name": "generate_gaff",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
@@ -843,7 +870,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 93,
+                  "line": 108,
                   "name": "generate_rigging",
                   "target": {
                     "file": "crates/ship-hull/src/rig.rs"
@@ -851,7 +878,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 98,
+                  "line": 117,
                   "name": "compute_sail_anchors",
                   "target": {
                     "file": "crates/ship-hull/src/sails.rs"
@@ -859,7 +886,7 @@
                   "via": "generate_ship"
                 },
                 {
-                  "line": 99,
+                  "line": 118,
                   "name": "generate_mainsail",
                   "target": {
                     "file": "crates/ship-hull/src/sails.rs"
@@ -900,7 +927,7 @@
           "exports": [
             "loft_hull"
           ],
-          "hash": "43090f05514f26f06a7730c169833c3d9874b99b662b733030a59a08b3ccfe47",
+          "hash": "95fe6b8e5ad8d27289a0f54ec05aa41a867f63ea8f4fac1640438ed83313e32e",
           "importOrder": [
             "crates/ship-hull/src/mesh.rs",
             "crates/ship-hull/src/section.rs",
@@ -923,7 +950,7 @@
           "testsInside": true
         },
         {
-          "hash": "f1f443a38e95957900110a12a8ab4e2f4bc67e9fba3cc61cfd86e8e6a031eb11",
+          "hash": "e7c6f55f4b6498586485d4465498185d6a2ff166b712562a1da07bee2852a5c3",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/style.rs",
@@ -940,7 +967,7 @@
           "testsInside": true
         },
         {
-          "hash": "b67467f19f6cb7ae321ea9808cfb2bde847b679b471ccd8e340c8630653b0ad3",
+          "hash": "09593453ca9f1eeb42b9fd9f344ad99d3ab06a949f7dad024bf45b00e1d55603",
           "path": "crates/ship-hull/src/mesh.rs"
         },
         {
@@ -948,7 +975,7 @@
             "generate_quarterdeck",
             "generate_rail"
           ],
-          "hash": "7daaf04cd26972e9b2aee52d27b3f9c22344398fd22e756fe5a19259b6b0a326",
+          "hash": "76eac3f8bafd74e21d8a6abbb167f07fbe3eefbdb2401f96439d89b685c54ad7",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-hull/src/deck.rs",
@@ -979,7 +1006,7 @@
             "generate_mast",
             "generate_rigging"
           ],
-          "hash": "1d795807972de001dd6f5c947621295c56ad41f8f5dfa1ee79cb84bb42f44947",
+          "hash": "03bf282d76621827f0e93e8bc5526fc23fa7ffa9c3228fe11bac1e07cc5821ac",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-hull/src/deck.rs",
@@ -1007,7 +1034,7 @@
             "generate_jib",
             "generate_mainsail"
           ],
-          "hash": "d65c4a25caa9f7e58314b1ab4affe7e3305176f884ae546cd69d4a0f97d9c67c",
+          "hash": "90d096bc40530d23e7c86010f83b2a687218396a366c213240644439c90f8be6",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-hull/src/mesh.rs",
@@ -1034,7 +1061,7 @@
             "config_from_style",
             "sample_section"
           ],
-          "hash": "4271547382215679e8c3527437da9082df8a4d9cace13a0d56cafb7369875489",
+          "hash": "5d05c270dbdd9a233f4f11b453c2af28402e5a204cbee6556abdfcf171e55081",
           "importOrder": [
             "crates/ship-hull/src/station.rs",
             "crates/ship-hull/src/longitudinal.rs",
@@ -1057,7 +1084,7 @@
             "compute_single_station",
             "compute_stations"
           ],
-          "hash": "d9187b4cf8171a194e321e0c0563f7369f7f58d690490f6266aa181995263f50",
+          "hash": "a738f61e8928229bd3d8b417339ebc3b94ab42df47a795371d12ceaf41109cd7",
           "importsFiles": [
             "crates/ship-hull/src/longitudinal.rs",
             "crates/ship-schema/src/defaults.rs",
@@ -1073,7 +1100,7 @@
             "generate_hatches",
             "generate_helm"
           ],
-          "hash": "190f990161d4aecbbecfa1c29835439d59a41242e9b50a55ed2fd5431868fa32",
+          "hash": "9bafcbe3ff10b2a4242dae19242525c0991ec79743f0efe2b388dc8c10666b90",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-hull/src/deck.rs",
@@ -1099,7 +1126,7 @@
           "exports": [
             "validate_mesh"
           ],
-          "hash": "f0bfd4a59c74c83fca74e5178ac4e6b6e8a0d9d9d72f693e6f428d4246471a0f",
+          "hash": "486bde0baf28fdcf82bb4ee4d1bd2481c4d3c63c54e94cb31f2a8a49951dd9cf",
           "importsFiles": [
             "crates/ship-hull/src/mesh.rs"
           ],
@@ -1164,7 +1191,7 @@
           "exports": [
             "migrate_to_current"
           ],
-          "hash": "6a9f142a65b7422679a9c8832e92ec87cbd892702e820e82271daf56d7cf58e4",
+          "hash": "7b79e9d146f355948d178c0296725721ce074addbc116f408b96a6e56c2bd70d",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/defaults.rs"
@@ -1177,11 +1204,11 @@
           "testsInside": true
         },
         {
-          "hash": "5201f0886fb517ee39cfd8d438aa587fff642894722d513117a7fe1bc75bc099",
+          "hash": "3e8a1758bd861efc4e733f37b9415dafe54279b2ca296e5dff546dcae48559f1",
           "path": "crates/ship-schema/src/spec.rs"
         },
         {
-          "hash": "8bab55b9c6d8e9d5dbcc04df42a34b751bc0e3d818bc792fd220917bfb7ea313",
+          "hash": "14ac8910780a4cf93fb3da599274257db27a20a6a39f38de874db67828e53380",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/defaults.rs"
@@ -1197,7 +1224,7 @@
           "exports": [
             "validate_spec"
           ],
-          "hash": "71562fe76a5dcb74561d2bd9c0c88c2c62bc09811d1f444194269e815af6a878",
+          "hash": "28736aff01a38bbe0298e7d57a526b81e7aff00b62c62d13687ba2cba7b05581",
           "importOrder": [
             "crates/ship-schema/src/spec.rs",
             "crates/ship-schema/src/defaults.rs"
@@ -1262,7 +1289,7 @@
           "exports": [
             "check_mesh_invariants"
           ],
-          "hash": "17e7ad0ca3cc3fbd99ed526d896817ffcabc26265ba6f5eb0b820c7bf9c5b577",
+          "hash": "4aca805bc32af1220352d95f96c8196ab8a90390a6592143e2e9401ffecc4af2",
           "importsFiles": [
             "crates/ship-hull/src/mesh.rs"
           ],
@@ -1281,14 +1308,14 @@
           "exports": [
             "aggregate_metrics"
           ],
-          "hash": "08a1d5723b666add6b8eb2ea4e6c69c99926d96307cb16ff62b5a92298794280",
+          "hash": "4d81abc31635c2db4c92bdbf395e52e79764eb1112dc1cb15f998264815795a8",
           "importsFiles": [
             "crates/ship-hull/src/mesh.rs"
           ],
           "path": "crates/ship-testkit/src/metrics.rs"
         },
         {
-          "hash": "ccc7d171136cbb36c543202c1a5964285ba64fa8d08f86d90fa20149fbb187e6",
+          "hash": "ce872e7f20c721c419716a757b2787b6b94dffccdd71e8434bd9b3d42e7e06b8",
           "importOrder": [
             "crates/ship-export/src/lib.rs",
             "crates/ship-hull/src/curves.rs",
@@ -1307,10 +1334,10 @@
           "testsInside": true
         },
         {
-          "hash": "04967e34fcdee930c9270bc5e6e994e1c69b575231d9fb5a6d4ac3d9840116ee",
+          "hash": "acda90d8c62ed13f9ab5989fd24e116d3df2e45b8f0e651bc8f9dcc8de47cca4",
           "importOrder": [
-            "crates/ship-hull/src/generate.rs",
             "crates/ship-export/src/lib.rs",
+            "crates/ship-hull/src/generate.rs",
             "crates/ship-schema/src/spec.rs",
             "crates/ship-testkit/src/fixtures.rs",
             "crates/ship-testkit/src/invariants.rs",
@@ -1606,6 +1633,14 @@
             "npx"
           ],
           "step": "Atlas check"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
+            "cargo"
+          ],
+          "step": "Rust formatting"
         },
         {
           "dir": "",
@@ -2292,8 +2327,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "4ab68df7d8ca31708379fa8d6850f0d6e6a7d240",
-    "tracked": 64
+    "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223",
+    "tracked": 66
   },
   "landings": [
     {

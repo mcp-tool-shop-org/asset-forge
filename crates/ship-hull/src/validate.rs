@@ -2,10 +2,21 @@ use crate::mesh::MeshData;
 
 #[derive(Debug)]
 pub enum MeshWarning {
-    DegenerateTriangle { index: usize, area: f64 },
-    NonFinitePosition { vertex: usize },
-    NonFiniteNormal { vertex: usize },
-    IndexOutOfBounds { tri_index: usize, vertex_index: u32, vertex_count: u32 },
+    DegenerateTriangle {
+        index: usize,
+        area: f64,
+    },
+    NonFinitePosition {
+        vertex: usize,
+    },
+    NonFiniteNormal {
+        vertex: usize,
+    },
+    IndexOutOfBounds {
+        tri_index: usize,
+        vertex_index: u32,
+        vertex_count: u32,
+    },
     TooFewVertices(usize),
     TooFewTriangles(usize),
 }
@@ -49,7 +60,9 @@ pub fn validate_mesh(mesh: &MeshData) -> Vec<MeshWarning> {
 
     // Check degenerate triangles
     for (ti, tri) in mesh.indices.chunks(3).enumerate() {
-        if tri.len() < 3 { continue; }
+        if tri.len() < 3 {
+            continue;
+        }
         let (a, b, c) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
         if a >= mesh.positions.len() || b >= mesh.positions.len() || c >= mesh.positions.len() {
             continue; // already reported as IndexOutOfBounds
