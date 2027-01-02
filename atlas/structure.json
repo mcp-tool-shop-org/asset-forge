@@ -36,11 +36,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "813abbc25e6cb561062f152200bb4f8cd0052d5a01b581eea8e2e87e875383a0",
+          "hash": "3ef086986a6335fc4c02115e562c2e24eedf9c2122fbc7ebb4f12ddd12d00de6",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "de3a0a47f5de487e2d28d902b7244fd4d543c04b025da35e07c7f2624c921f05",
+          "hash": "b44d253e77ef0d27fc8b8d4c8899adaeb8d6b4c59e33de10bcaef0795344bff3",
           "path": ".github/workflows/handbook.yml"
         },
         {
@@ -160,6 +160,10 @@
         {
           "hash": "101584ffafe28c9b63219188b01fba089c467f577082981cfc0bce022eaabc04",
           "path": "SECURITY.md"
+        },
+        {
+          "hash": "4d7d5425fe623392e565a964fc135c563c316ce125058199eb40b2953ba6ecbb",
+          "path": "rust-toolchain.toml"
         }
       ],
       "globs": [
@@ -1446,7 +1450,7 @@
         {
           "entry": "text",
           "entryRule": 1,
-          "hash": "320b0a3a6b4a41521c2e9f90c4342de132630406e65749b59a0dfab37793570b",
+          "hash": "a3654fcaf2dc19913a785aa3b83e0e8c648b3da795fd07ea5df3d256472de95f",
           "importsFiles": [
             "site/src/site-config.ts"
           ],
@@ -1951,6 +1955,7 @@
             "atlas/**",
             "crates/**",
             "fuzz/**",
+            "rust-toolchain.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json"
@@ -2485,8 +2490,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "5fa5c623ae2dcd4d1603241645de463f2767394e",
-    "tracked": 69
+    "commit": "1654266036793f45dfe4c0b14ccb37a90691692e",
+    "tracked": 70
   },
   "landings": [
     {

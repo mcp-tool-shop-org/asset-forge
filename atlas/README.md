@@ -1,20 +1,19 @@
 # asset-forge: how it works
 
-Mapped at 2027-01-01 from commit 5fa5c62 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1654266 by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly Rust (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
 
-## What changed since 2027-01-01 (315e72d)
+## What changed since 2027-01-01 (5fa5c62)
 
-- Handbook (.github/workflows/handbook.yml) is a new door. It starts on a pull request touching 2 paths; on a push to main touching 2 paths. It runs site/astro.config.mjs, site/check-contrast.mjs, site/check-landing.mjs and 1 more.
-- site/ is now read by site/check-landing.mjs.
-- 3 files added and 4 changed content, across 3 parts.
+- CI's push trigger now also names `rust-toolchain.toml`.
+- 1 file added and 3 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 9 paths; or by hand. Runs crates/ship-export/src/gltf.rs, crates/ship-hull/src/caps.rs, crates/ship-hull/src/curves.rs and 16 more; checks crates/ship-export/examples/export_all.rs, crates/ship-export/src/lib.rs, crates/ship-hull/src/lib.rs and 2 more.
+1. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs crates/ship-export/src/gltf.rs, crates/ship-hull/src/caps.rs, crates/ship-hull/src/curves.rs and 16 more; checks crates/ship-export/examples/export_all.rs, crates/ship-export/src/lib.rs, crates/ship-hull/src/lib.rs and 2 more.
 2. **Handbook.** On a pull request touching 2 paths; on a push to main touching 2 paths. Runs site/check-contrast.mjs, site/check-landing.mjs, site/astro.config.mjs and 2 more.
 3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 19 * * 1`), Monday at 19:23 UTC; or by hand. Runs no file this map can see.
 4. **glb_export** (a command built from fuzz, which nothing ships). Runs fuzz/fuzz_targets/glb_export.rs.
