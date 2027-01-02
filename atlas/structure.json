@@ -36,11 +36,11 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "3ef086986a6335fc4c02115e562c2e24eedf9c2122fbc7ebb4f12ddd12d00de6",
+          "hash": "75da8593ed606017fabbc73fcaf7612526096e4263007d226d7ad3bb9bc6bc48",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "b44d253e77ef0d27fc8b8d4c8899adaeb8d6b4c59e33de10bcaef0795344bff3",
+          "hash": "7aca57c2fa45691f2dc5afced3d8800ab8cecc3a5ecf80bf954246f66978d5c0",
           "path": ".github/workflows/handbook.yml"
         },
         {
@@ -154,12 +154,20 @@
           "path": "LICENSE"
         },
         {
-          "hash": "1768ca840dedac98243db40f89dc969ad7baea52e982f7064208c171b4b817a5",
+          "hash": "f4cbba0b1b190158db51f0730ad4d95ec285b36dad066c714663130a6d5aa36d",
           "path": "README.md"
+        },
+        {
+          "hash": "b00fe74cf255d8d6944fb5374a73f2502e777569e36e2d5f52656be9af010c32",
+          "path": "SCORECARD.md"
         },
         {
           "hash": "101584ffafe28c9b63219188b01fba089c467f577082981cfc0bce022eaabc04",
           "path": "SECURITY.md"
+        },
+        {
+          "hash": "be6ccfdf451ad025f308e420836f5fd541b2d8848d5568a1fffb9daee170a8f7",
+          "path": "SHIP_GATE.md"
         },
         {
           "hash": "4d7d5425fe623392e565a964fc135c563c316ce125058199eb40b2953ba6ecbb",
@@ -343,10 +351,10 @@
             {
               "in": "export_glb",
               "kind": "err",
-              "line": 17
+              "line": 121
             }
           ],
-          "hash": "75252214796607223959cf0025edcf53704141c2289a0e2fec1658999cb9cc05",
+          "hash": "f2bd6c009f7ceaba43d4ce0b1b883c09ee5e699a68aabf179d93b121adb15724",
           "importOrder": [
             "crates/ship-hull/src/generate.rs",
             "crates/ship-hull/src/mesh.rs",
@@ -1466,6 +1474,10 @@
           "path": "site/package.json"
         },
         {
+          "hash": "0888a959b476efee7d8953ec745f3f225a38d79ccc0c38d5b8f61745f1ca8a59",
+          "path": "site/src/assets/logo.png"
+        },
+        {
           "constantOnly": true,
           "hash": "34b036603793e4eb4bfad87e1fd7f851a84fef6a762257a3b2dc1411983d26df",
           "importNames": [
@@ -1996,9 +2008,17 @@
           "dir": "site",
           "job": "contrast",
           "programs": [
-            "node"
+            "npm"
           ],
           "step": "4"
+        },
+        {
+          "dir": "site",
+          "job": "contrast",
+          "programs": [
+            "node"
+          ],
+          "step": "5"
         }
       ],
       "elsewhere": [],
@@ -2490,8 +2510,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "cd97713fd88c165ca68a85123b9a60bbb5353bd9",
-    "tracked": 70
+    "commit": "8fb34b48def1e1ce5f8ec9cacf29c7bdb7d787f4",
+    "tracked": 73
   },
   "landings": [
     {

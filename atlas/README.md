@@ -1,14 +1,14 @@
 # asset-forge: how it works
 
-Mapped at 2027-01-02 from commit cd97713 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 8fb34b4 by Atlas 1.28.0.
 
 ## What this is
 
 9 parts, mostly Rust (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).
 
-## What changed since 2027-01-02 (1654266)
+## What changed since 2027-01-02 (cd97713)
 
-Nothing structural changed since 2027-01-02; 2 files changed content.
+Nothing structural changed since 2027-01-02; 3 files added and 4 changed content.
 
 ## What comes in
 
