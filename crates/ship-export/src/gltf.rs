@@ -1,9 +1,113 @@
+use serde::Serialize;
 use ship_hull::generate::HullResult;
 use ship_hull::mesh::MeshData;
 use ship_schema::spec::SloopAssetSpec;
 
 use crate::groups::{material_for_group, resolve_material_color};
 use crate::manifest::{AssetManifest, BoundingBoxInfo};
+
+#[derive(Serialize)]
+struct GltfDocument<'a> {
+    asset: GltfAsset<'a>,
+    scene: usize,
+    scenes: [GltfScene<'a>; 1],
+    nodes: Vec<GltfNode<'a>>,
+    meshes: Vec<GltfMesh>,
+    accessors: Vec<GltfAccessor<'a>>,
+    #[serde(rename = "bufferViews")]
+    buffer_views: Vec<GltfBufferView>,
+    buffers: [GltfBuffer; 1],
+    materials: Vec<GltfMaterial<'a>>,
+}
+
+#[derive(Serialize)]
+struct GltfAsset<'a> {
+    version: &'a str,
+    generator: &'a str,
+}
+
+#[derive(Serialize)]
+struct GltfScene<'a> {
+    name: &'a str,
+    nodes: [usize; 1],
+}
+
+#[derive(Serialize)]
+struct GltfNode<'a> {
+    name: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    mesh: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    children: Option<Vec<usize>>,
+}
+
+#[derive(Serialize)]
+struct GltfMesh {
+    primitives: [GltfPrimitive; 1],
+}
+
+#[derive(Serialize)]
+struct GltfPrimitive {
+    attributes: GltfAttributes,
+    indices: usize,
+    material: usize,
+}
+
+#[derive(Serialize)]
+struct GltfAttributes {
+    #[serde(rename = "POSITION")]
+    position: usize,
+    #[serde(rename = "NORMAL")]
+    normal: usize,
+}
+
+#[derive(Serialize)]
+struct GltfAccessor<'a> {
+    #[serde(rename = "bufferView")]
+    buffer_view: usize,
+    #[serde(rename = "componentType")]
+    component_type: u32,
+    count: usize,
+    #[serde(rename = "type")]
+    accessor_type: &'a str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    min: Option<[f32; 3]>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    max: Option<[f32; 3]>,
+}
+
+#[derive(Serialize)]
+struct GltfBufferView {
+    buffer: usize,
+    #[serde(rename = "byteOffset")]
+    byte_offset: usize,
+    #[serde(rename = "byteLength")]
+    byte_length: usize,
+    target: u32,
+}
+
+#[derive(Serialize)]
+struct GltfBuffer {
+    #[serde(rename = "byteLength")]
+    byte_length: usize,
+}
+
+#[derive(Serialize)]
+struct GltfMaterial<'a> {
+    name: &'a str,
+    #[serde(rename = "pbrMetallicRoughness")]
+    pbr_metallic_roughness: GltfPbrMetallicRoughness,
+}
+
+#[derive(Serialize)]
+struct GltfPbrMetallicRoughness {
+    #[serde(rename = "baseColorFactor")]
+    base_color_factor: [f32; 4],
+    #[serde(rename = "metallicFactor")]
+    metallic_factor: f64,
+    #[serde(rename = "roughnessFactor")]
+    roughness_factor: f64,
+}
 
 /// Export a hull result as a binary GLB file.
 /// Returns the GLB bytes and a manifest.
@@ -66,21 +170,30 @@ fn collect_meshes(result: &HullResult) -> Vec<&MeshData> {
 }
 
 /// Build a minimal valid GLB binary from mesh data.
-/// Uses raw JSON + binary buffer construction (no gltf-json dependency for flexibility).
+/// Uses typed serde structs + pre-sized buffers to avoid dynamic `serde_json::Value` maps,
+/// owned string keys, and per-mesh JSON cloning on the hot export path.
 fn build_glb(meshes: &[&MeshData], spec: &SloopAssetSpec) -> Result<Vec<u8>, ExportError> {
+    let estimated_bin_bytes: usize = meshes
+        .iter()
+        .map(|m| m.positions.len() * 12 + m.normals.len() * 12 + m.indices.len() * 4)
+        .sum();
+    let padded_bin_cap = (estimated_bin_bytes + 3) & !3;
+
     // Build the binary buffer: all positions, normals, then indices for each mesh
-    let mut bin_data: Vec<u8> = Vec::new();
-    let mut accessors = Vec::new();
-    let mut buffer_views = Vec::new();
-    let mut mesh_nodes = Vec::new();
+    let mut bin_data: Vec<u8> = Vec::with_capacity(padded_bin_cap);
+    let mut accessors = Vec::with_capacity(meshes.len() * 3);
+    let mut buffer_views = Vec::with_capacity(meshes.len() * 3);
+    let mut gltf_meshes = Vec::with_capacity(meshes.len());
+    let mut nodes = Vec::with_capacity(meshes.len() + 1);
+    let mut child_indices: Vec<usize> = Vec::with_capacity(meshes.len());
     let mut material_defs = Vec::new();
-    let mut material_map: std::collections::HashMap<String, usize> =
+    let mut material_map: std::collections::HashMap<&'static str, usize> =
         std::collections::HashMap::new();
 
     let mut accessor_idx = 0usize;
     let mut bv_idx = 0usize;
 
-    for mesh in meshes.iter() {
+    for (mesh_idx, mesh) in meshes.iter().enumerate() {
         // -- Positions --
         let pos_offset = bin_data.len();
         let mut pos_min = [f64::MAX; 3];
@@ -94,21 +207,21 @@ fn build_glb(meshes: &[&MeshData], spec: &SloopAssetSpec) -> Result<Vec<u8>, Exp
         }
         let pos_len = bin_data.len() - pos_offset;
 
-        buffer_views.push(serde_json::json!({
-            "buffer": 0,
-            "byteOffset": pos_offset,
-            "byteLength": pos_len,
-            "target": 34962  // ARRAY_BUFFER
-        }));
+        buffer_views.push(GltfBufferView {
+            buffer: 0,
+            byte_offset: pos_offset,
+            byte_length: pos_len,
+            target: 34962, // ARRAY_BUFFER
+        });
         let pos_accessor = accessor_idx;
-        accessors.push(serde_json::json!({
-            "bufferView": bv_idx,
-            "componentType": 5126,  // FLOAT
-            "count": mesh.positions.len(),
-            "type": "VEC3",
-            "min": [pos_min[0] as f32, pos_min[1] as f32, pos_min[2] as f32],
-            "max": [pos_max[0] as f32, pos_max[1] as f32, pos_max[2] as f32]
-        }));
+        accessors.push(GltfAccessor {
+            buffer_view: bv_idx,
+            component_type: 5126, // FLOAT
+            count: mesh.positions.len(),
+            accessor_type: "VEC3",
+            min: Some([pos_min[0] as f32, pos_min[1] as f32, pos_min[2] as f32]),
+            max: Some([pos_max[0] as f32, pos_max[1] as f32, pos_max[2] as f32]),
+        });
         accessor_idx += 1;
         bv_idx += 1;
 
@@ -121,19 +234,21 @@ fn build_glb(meshes: &[&MeshData], spec: &SloopAssetSpec) -> Result<Vec<u8>, Exp
         }
         let norm_len = bin_data.len() - norm_offset;
 
-        buffer_views.push(serde_json::json!({
-            "buffer": 0,
-            "byteOffset": norm_offset,
-            "byteLength": norm_len,
-            "target": 34962
-        }));
+        buffer_views.push(GltfBufferView {
+            buffer: 0,
+            byte_offset: norm_offset,
+            byte_length: norm_len,
+            target: 34962,
+        });
         let norm_accessor = accessor_idx;
-        accessors.push(serde_json::json!({
-            "bufferView": bv_idx,
-            "componentType": 5126,
-            "count": mesh.normals.len(),
-            "type": "VEC3"
-        }));
+        accessors.push(GltfAccessor {
+            buffer_view: bv_idx,
+            component_type: 5126,
+            count: mesh.normals.len(),
+            accessor_type: "VEC3",
+            min: None,
+            max: None,
+        });
         accessor_idx += 1;
         bv_idx += 1;
 
@@ -144,109 +259,105 @@ fn build_glb(meshes: &[&MeshData], spec: &SloopAssetSpec) -> Result<Vec<u8>, Exp
         }
         let idx_len = bin_data.len() - idx_offset;
 
-        buffer_views.push(serde_json::json!({
-            "buffer": 0,
-            "byteOffset": idx_offset,
-            "byteLength": idx_len,
-            "target": 34963  // ELEMENT_ARRAY_BUFFER
-        }));
+        buffer_views.push(GltfBufferView {
+            buffer: 0,
+            byte_offset: idx_offset,
+            byte_length: idx_len,
+            target: 34963, // ELEMENT_ARRAY_BUFFER
+        });
         let idx_accessor = accessor_idx;
-        accessors.push(serde_json::json!({
-            "bufferView": bv_idx,
-            "componentType": 5125,  // UNSIGNED_INT
-            "count": mesh.indices.len(),
-            "type": "SCALAR"
-        }));
+        accessors.push(GltfAccessor {
+            buffer_view: bv_idx,
+            component_type: 5125, // UNSIGNED_INT
+            count: mesh.indices.len(),
+            accessor_type: "SCALAR",
+            min: None,
+            max: None,
+        });
         accessor_idx += 1;
         bv_idx += 1;
 
         // -- Material --
-        let mat_name = material_for_group(&mesh.group).to_string();
-        let mat_idx = if let Some(&idx) = material_map.get(&mat_name) {
+        let mat_name = material_for_group(&mesh.group);
+        let mat_idx = if let Some(&idx) = material_map.get(mat_name) {
             idx
         } else {
             let idx = material_defs.len();
-            let color = resolve_material_color(&mat_name, &spec.materials, &spec.sails);
+            let color = resolve_material_color(mat_name, &spec.materials, &spec.sails);
             let is_metal = mat_name.contains("metal");
-            material_defs.push(serde_json::json!({
-                "name": mat_name,
-                "pbrMetallicRoughness": {
-                    "baseColorFactor": [color[0] as f32, color[1] as f32, color[2] as f32, color[3] as f32],
-                    "metallicFactor": if is_metal { 0.6 } else { 0.0 },
-                    "roughnessFactor": if is_metal { 0.4 } else { 0.8 }
-                }
-            }));
+            material_defs.push(GltfMaterial {
+                name: mat_name,
+                pbr_metallic_roughness: GltfPbrMetallicRoughness {
+                    base_color_factor: [
+                        color[0] as f32,
+                        color[1] as f32,
+                        color[2] as f32,
+                        color[3] as f32,
+                    ],
+                    metallic_factor: if is_metal { 0.6 } else { 0.0 },
+                    roughness_factor: if is_metal { 0.4 } else { 0.8 },
+                },
+            });
             material_map.insert(mat_name, idx);
             idx
         };
 
-        // -- Mesh primitive --
-        mesh_nodes.push((
-            mesh.group.node_name().to_string(),
-            serde_json::json!({
-                "primitives": [{
-                    "attributes": {
-                        "POSITION": pos_accessor,
-                        "NORMAL": norm_accessor
-                    },
-                    "indices": idx_accessor,
-                    "material": mat_idx
-                }]
-            }),
-        ));
-    }
-
-    // Build node tree
-    let mut nodes = Vec::new();
-    let mut child_indices: Vec<usize> = Vec::new();
-
-    // Add mesh nodes
-    for (i, (name, _mesh_json)) in mesh_nodes.iter().enumerate() {
-        let mesh_def_idx = i;
-        nodes.push(serde_json::json!({
-            "name": name,
-            "mesh": mesh_def_idx
-        }));
-        child_indices.push(i);
+        // -- Mesh primitive & node --
+        gltf_meshes.push(GltfMesh {
+            primitives: [GltfPrimitive {
+                attributes: GltfAttributes {
+                    position: pos_accessor,
+                    normal: norm_accessor,
+                },
+                indices: idx_accessor,
+                material: mat_idx,
+            }],
+        });
+        nodes.push(GltfNode {
+            name: mesh.group.node_name(),
+            mesh: Some(mesh_idx),
+            children: None,
+        });
+        child_indices.push(mesh_idx);
     }
 
     // Root node
     let root_idx = nodes.len();
-    nodes.push(serde_json::json!({
-        "name": "ShipRoot",
-        "children": child_indices
-    }));
+    nodes.push(GltfNode {
+        name: "ShipRoot",
+        mesh: None,
+        children: Some(child_indices),
+    });
 
     // Pad binary buffer to 4-byte alignment
     while !bin_data.len().is_multiple_of(4) {
         bin_data.push(0);
     }
 
-    let gltf_json = serde_json::json!({
-        "asset": {
-            "version": "2.0",
-            "generator": "asset-forge"
+    let gltf_doc = GltfDocument {
+        asset: GltfAsset {
+            version: "2.0",
+            generator: "asset-forge",
         },
-        "scene": 0,
-        "scenes": [{
-            "name": "Ship",
-            "nodes": [root_idx]
+        scene: 0,
+        scenes: [GltfScene {
+            name: "Ship",
+            nodes: [root_idx],
         }],
-        "nodes": nodes,
-        "meshes": mesh_nodes.iter().map(|(_, m)| m.clone()).collect::<Vec<_>>(),
-        "accessors": accessors,
-        "bufferViews": buffer_views,
-        "buffers": [{
-            "byteLength": bin_data.len()
+        nodes,
+        meshes: gltf_meshes,
+        accessors,
+        buffer_views,
+        buffers: [GltfBuffer {
+            byte_length: bin_data.len(),
         }],
-        "materials": material_defs
-    });
+        materials: material_defs,
+    };
 
-    let json_str = serde_json::to_string(&gltf_json)
+    let mut json_bytes = serde_json::to_vec(&gltf_doc)
         .map_err(|e| ExportError::SerializationError(e.to_string()))?;
-    let mut json_bytes = json_str.into_bytes();
     // Pad JSON to 4-byte alignment with spaces
-    while json_bytes.len() % 4 != 0 {
+    while !json_bytes.len().is_multiple_of(4) {
         json_bytes.push(b' ');
     }
 
@@ -381,5 +492,41 @@ mod tests {
     fn slug_generation() {
         assert_eq!(slug("Sloop / Classic Runner"), "sloop-classic-runner");
         assert_eq!(slug("Ship #42 (Test)"), "ship-42-test");
+    }
+
+    #[test]
+    fn glb_json_chunk_has_valid_typed_structure_and_alignment() {
+        let spec = classic_runner();
+        let hull = generate_hull(&spec).unwrap();
+        let (glb, manifest) = export_glb(&spec, &hull).unwrap();
+
+        let json_len = u32::from_le_bytes(glb[12..16].try_into().unwrap()) as usize;
+        assert_eq!(json_len % 4, 0, "JSON chunk must be 4-byte aligned");
+        assert_eq!(&glb[16..20], b"JSON");
+
+        let json_val: serde_json::Value =
+            serde_json::from_slice(&glb[20..20 + json_len]).expect("valid glTF JSON chunk");
+        assert_eq!(json_val["asset"]["version"], "2.0");
+        assert_eq!(json_val["asset"]["generator"], "asset-forge");
+        assert_eq!(json_val["scene"], 0);
+
+        let meshes_arr = json_val["meshes"].as_array().unwrap();
+        assert_eq!(meshes_arr.len(), manifest.mesh_groups.len());
+        let nodes_arr = json_val["nodes"].as_array().unwrap();
+        assert_eq!(nodes_arr.len(), manifest.mesh_groups.len() + 1);
+        let root_node = nodes_arr.last().unwrap();
+        assert_eq!(root_node["name"], "ShipRoot");
+        assert_eq!(
+            root_node["children"].as_array().unwrap().len(),
+            manifest.mesh_groups.len()
+        );
+
+        let bin_header_off = 20 + json_len;
+        let bin_len =
+            u32::from_le_bytes(glb[bin_header_off..bin_header_off + 4].try_into().unwrap())
+                as usize;
+        assert_eq!(bin_len % 4, 0, "BIN chunk must be 4-byte aligned");
+        assert_eq!(&glb[bin_header_off + 4..bin_header_off + 8], b"BIN\0");
+        assert_eq!(json_val["buffers"][0]["byteLength"], bin_len);
     }
 }
