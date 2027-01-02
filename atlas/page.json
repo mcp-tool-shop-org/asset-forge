@@ -54,9 +54,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 1,
       "assigned": 0,
-      "changed": 4,
+      "changed": 3,
       "moved": 0,
       "parts": 3,
       "removed": 0,
@@ -65,32 +65,20 @@
     "items": [
       {
         "kind": "door",
-        "sentence": "Handbook (.github/workflows/handbook.yml) is a new door. It starts on a pull request touching 2 paths; on a push to main touching 2 paths. It runs site/astro.config.mjs, site/check-contrast.mjs, site/check-landing.mjs and 1 more.",
+        "sentence": "CI's push trigger now also names `rust-toolchain.toml`.",
         "subjects": [
-          ".github/workflows/handbook.yml",
-          "site/astro.config.mjs",
-          "site/check-contrast.mjs",
-          "site/check-landing.mjs",
-          "site/src/"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "site/ is now read by site/check-landing.mjs.",
-        "subjects": [
-          "site/",
-          "site/check-landing.mjs"
+          ".github/workflows/ci.yml"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "3 files added and 4 changed content, across 3 parts.",
+        "sentence": "1 file added and 3 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "315e72dcb4a7dc860cfce040ec9a7fbb7edf9223",
-      "generatedAt": "2027-01-01T03:04:26.394Z"
+      "commit": "5fa5c623ae2dcd4d1603241645de463f2767394e",
+      "generatedAt": "2027-01-01T08:27:11.675Z"
     },
     "unchanged": false
   },
@@ -99,7 +87,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "5fa5c623ae2dcd4d1603241645de463f2767394e",
+  "commit": "1654266036793f45dfe4c0b14ccb37a90691692e",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Rust (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
   "doors": [
@@ -166,7 +154,7 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 9 paths",
+        "on a push to main touching 10 paths",
         "or by hand"
       ]
     },
@@ -420,7 +408,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-01T08:27:11.675Z",
+  "generatedAt": "2027-01-02T04:29:32.429Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
