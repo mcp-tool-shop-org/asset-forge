@@ -58,6 +58,6 @@
 ## E. Identity (soft gate — does not block ship)
 
 - [x] `[all]` Logo in README header (`brand/main/logos/asset-forge/readme.png`) (2027-01-02)
-- [ ] `[all]` Translations (polyglot-mcp, 8 languages — queued for Wave 2 Colab fleet batch)
+- [x] `[all]` Translations (polyglot-mcp, 8 languages — ja, zh, es, fr, hi, it, pt-BR via Colab Fleet TranslateGemma 12B; ja reviewed) (2027-01-02)
 - [x] `[org]` Landing page (@mcptoolshop/site-theme + 4-page Starlight handbook) (2027-01-02)
 - [x] `[all]` GitHub repo metadata: description, homepage, topics (2027-01-02)
