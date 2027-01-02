@@ -180,13 +180,13 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 11,
-        "lines": 72,
+        "commits": 12,
+        "lines": 87,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 1,
-        "lines": 26,
+        "commits": 2,
+        "lines": 35,
         "path": ".github/workflows/handbook.yml"
       },
       {
@@ -220,8 +220,8 @@
         "path": "README.md"
       },
       {
-        "commits": 10,
-        "lines": 265,
+        "commits": 11,
+        "lines": 276,
         "path": "atlas/README.md"
       },
       {
@@ -230,18 +230,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 10,
-        "lines": 982,
+        "commits": 11,
+        "lines": 1014,
         "path": "atlas/page.json"
       },
       {
-        "commits": 10,
-        "lines": 1158,
+        "commits": 11,
+        "lines": 1244,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 10,
-        "lines": 3888,
+        "commits": 11,
+        "lines": 3903,
         "path": "atlas/structure.json"
       },
       {
@@ -391,6 +391,11 @@
       },
       {
         "commits": 1,
+        "lines": 3,
+        "path": "rust-toolchain.toml"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "site/astro.config.mjs"
       },
@@ -430,9 +435,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2027-01-02T04:29:32.429Z",
+  "generatedAt": "2027-01-02T06:19:29.422Z",
   "generatedFrom": {
-    "commit": "1654266036793f45dfe4c0b14ccb37a90691692e"
+    "commit": "cd97713fd88c165ca68a85123b9a60bbb5353bd9"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -446,71 +451,71 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 5,
-      "strength": 0.625
+      "either": 9,
+      "shared": 6,
+      "strength": 0.666667
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 7,
+      "shared": 7,
       "strength": 1
     }
   ],
@@ -524,16 +529,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2027-01-01T03:31:49-05:00",
+    "headDate": "2027-01-01T23:32:21-05:00",
     "inScopeFiles": 75,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 13,
+    "qualifyingCommits": 14,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T08:31:49.000Z",
+    "since": "2026-07-06T04:32:21.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
