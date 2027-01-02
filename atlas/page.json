@@ -54,24 +54,24 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 3,
+      "added": 7,
       "assigned": 0,
-      "changed": 4,
+      "changed": 2,
       "moved": 0,
-      "parts": 4,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 3 files added and 4 changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 7 files added and 2 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "cd97713fd88c165ca68a85123b9a60bbb5353bd9",
-      "generatedAt": "2027-01-02T06:19:29.422Z"
+      "commit": "8fb34b48def1e1ce5f8ec9cacf29c7bdb7d787f4",
+      "generatedAt": "2027-01-02T18:02:00.699Z"
     },
     "unchanged": true
   },
@@ -80,7 +80,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8fb34b48def1e1ce5f8ec9cacf29c7bdb7d787f4",
+  "commit": "0e5427263e63a5f82928f19b2ff55ec8eaf4be17",
   "defaultBranch": "main",
   "derived": "9 parts, mostly Rust (36 files), JavaScript (3), CSS (2), TypeScript (2) and Astro (1). Work enters through 7 doors; CI, glb_export and spec_pipeline each reach 4 parts, and CI is followed because a pull request goes through it. curve_eval, glb_export and spec_pipeline are commands built from fuzz (nothing ships them).",
   "doors": [
@@ -399,9 +399,9 @@
       "to": "ship-schema"
     }
   ],
-  "engine": "1.28.0",
+  "engine": "1.30.0",
   "generated": [],
-  "generatedAt": "2027-01-02T18:02:00.699Z",
+  "generatedAt": "2027-01-02T20:50:40.157Z",
   "limits": [
     "1 read uses a path built at run time and is not named here.",
     "1 write goes to places this repository does not track, so it is not listed as generated.",
